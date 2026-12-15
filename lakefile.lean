@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 
 package ProofMotion where
-  version := v!"0.1.0"
+  version := v!"0.2.0"
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.15.0-patch1"

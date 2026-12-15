@@ -13,3 +13,4 @@ import ProofMotion.GridProof
 import ProofMotion.IsolateProof
 import ProofMotion.Observation
 import ProofMotion.CubicProof
+import ProofMotion.Target

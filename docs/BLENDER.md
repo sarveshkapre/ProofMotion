@@ -1,5 +1,7 @@
 # From a Blender scene to a checkable claim
 
+For the installable sidebar and a guided first flight, see [ProofMotion for Blender](../blender/README.md).
+
 There are two ways to connect animation to a model. Use **a track** for exact presentation instants. Use **a channel** for motion between keys. Both workflows save and reopen a file. Neither depends on the five-bead film.
 
 ## Inspect the film

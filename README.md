@@ -2,6 +2,29 @@
 
 ProofMotion checks 3D geometry and motion against physical laws in Lean 4. It can find a violation between keyframes, show when it happens and calculate a replacement curve.
 
+## Try ProofMotion in Blender
+
+[**Download ProofMotion 0.2.0 for Blender**](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/ProofMotion-0.2.0.zip) · [Installation guide](blender/README.md)
+
+Pick an object, a destination and an arrival frame. ProofMotion previews the flight and writes editable keys. Change gravity to see where the saved animation deviates, then reapply the flight to land on time.
+
+In Blender, open **Edit → Preferences → Get Extensions → Install from Disk** and select the ZIP. Press **N** in the 3D Viewport and choose **ProofMotion → Try a Marble → Apply Flight**. Tested in Blender 5.3 on macOS. The extension runs offline without Lean.
+
+## The Impossible Orchestra
+
+Twelve glass marbles play a melody on brass chimes. Listen to the final chord. Under lunar gravity it breaks apart. Changing the launch velocities brings all twelve notes back on time.
+
+<a href="https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/The-Impossible-Orchestra.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="orchestra/performance.jpg">
+    <img src="docs/media/orchestra.webp" alt="Twelve marbles strike brass chimes on the Moon. Two rows of dots show the score and the measured impacts." width="960">
+  </picture>
+</a>
+
+**52 seconds** · [HD film](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/The-Impossible-Orchestra.mp4) · [4K film](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/The-Impossible-Orchestra-4K.mp4) · [Editable Blender scene](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/The-Impossible-Orchestra.blend) · [English captions](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/The-Impossible-Orchestra.en.vtt)
+
+[Repair the first note yourself](orchestra/README.md) or [download the evidence](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.2.0/Orchestra-Evidence.zip). Lean checked all 180 location channels from the saved actions. The film uses Blender's motion and a separate Metal rendering pass.
+
 ## Between Frames
 
 Both balls hit the plate at the same instant. Watch the one on the left slow to a stop just before impact. The corrected ball on the right arrives at **6.28 m/s**.
@@ -98,4 +121,4 @@ The verified results concern specified ideal models, exact rational decisions, a
 
 ## License
 
-ProofMotion is released under the [MIT license](LICENSE). The included [ProofMesh](ProofMesh.lean) modules retain their [original MIT notice](ProofMesh/LICENSE). Mathlib and other external dependencies retain their respective licenses.
+The ProofMotion engine is released under the [MIT license](LICENSE). The Blender extension in `blender/proofmotion` is [GPL-3.0-or-later](blender/proofmotion/COPYING.txt). The included [ProofMesh](ProofMesh.lean) modules retain their [original MIT notice](ProofMesh/LICENSE). Mathlib and other external dependencies retain their respective licenses.
