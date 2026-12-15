@@ -1,10 +1,36 @@
 # ProofMotion
 
-A Lean 4 library and command-line engine for exact 3D geometry, motion under constant acceleration, and checking animation against a stated model. Version 0.1.0.
+ProofMotion checks 3D geometry and motion against physical laws in Lean 4. It can find a violation between keyframes, show when it happens and calculate a replacement curve.
 
-![Four silver beads follow one circle while the cyan bead follows a second, larger circle.](docs/profile.jpg)
+## Between Frames
 
-*The Broken Circle*, 48.20 seconds. The two circles follow the projected bead positions. The starts, field, cuts and stop conditions are in [BrokenCircle](BrokenCircle/Setup.lean). The reusable engine lives in [ProofMotion](ProofMotion.lean) and imports no film data.
+Both balls hit the plate at the same instant. Watch the one on the left slow to a stop just before impact. The corrected ball on the right arrives at **6.28 m/s**.
+
+<a href="https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/Between-Frames.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/between-frames.jpg">
+    <img src="docs/media/between-frames.webp" alt="Two red balls bounce over brass plates. Height graphs compare Blender’s automatic easing on the left with corrected free fall on the right." width="960">
+  </picture>
+</a>
+
+**47 seconds** · [Download HD](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/Between-Frames.mp4) · [Download 4K](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/Between-Frames-4K.mp4) · [English captions](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/Between-Frames.en.vtt) · [Replay the checks](lab/README.md)
+
+An AI supplied seven poses. Blender’s default curves connected them. ProofMotion kept every keyframe and changed only the Bézier handles. Across 6,217 Blender samples, the largest height error fell from **59.53 cm to 0.37 µm**. The film ends with a second animation that passed without edits.
+
+## The Broken Circle
+
+Five beads race down five slopes. Move one starting point by just **5 cm** and the shortest track finishes last.
+
+<a href="https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/The-Broken-Circle.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/profile.jpg">
+    <img src="docs/media/broken-circle.webp" alt="Four silver beads trace a shrinking gold circle. A cyan bead follows a larger circle and reaches its stop later." width="960">
+  </picture>
+</a>
+
+**96 seconds** · [Download HD](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/The-Broken-Circle.mp4) · [Download 4K](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/The-Broken-Circle-4K.mp4) · [English captions](https://github.com/sarveshkapre/ProofMotion/releases/download/v0.1.0/The-Broken-Circle.en.vtt) · [Explore the geometry](docs/FILM.md)
+
+At 1:10, listen for the fifth note. The [inverse solver](ProofMotion/DesignProof.lean) restores the tie by moving the cyan bead along its new rail. Try the same change in the Playground.
 
 ## Try the Playground
 
