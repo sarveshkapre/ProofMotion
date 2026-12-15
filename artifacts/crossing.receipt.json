@@ -1,0 +1,78 @@
+{
+  "answer": {
+    "accelerations": [
+      [
+        "16/5",
+        "0",
+        "-8/5"
+      ],
+      [
+        "-16/5",
+        "0",
+        "-8/5"
+      ]
+    ],
+    "events_s": [
+      "5/4",
+      "5/4"
+    ],
+    "finish_s": "5/4",
+    "pairs": [
+      {
+        "clear": false,
+        "closest_s": "5/8",
+        "first_s": {
+          "offset": "5/8",
+          "radicand": "1/256"
+        },
+        "minimum2": "0",
+        "pair": [
+          0,
+          1
+        ]
+      }
+    ],
+    "safe": false,
+    "tied": true
+  },
+  "format": "proofmotion/guides/1",
+  "request": {
+    "op": "guides",
+    "scene": {
+      "field": [
+        0,
+        0,
+        -8
+      ],
+      "guides": [
+        {
+          "radius": "1/10",
+          "start": [
+            -1,
+            0,
+            1
+          ],
+          "stop": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "radius": "1/10",
+          "start": [
+            1,
+            0,
+            1
+          ],
+          "stop": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "sha256": "f7cf375dbfd9fa902b49e4dd23e7846eddf598020da83742670be01cd26689e0"
+}

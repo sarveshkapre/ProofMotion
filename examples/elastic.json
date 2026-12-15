@@ -1,0 +1,7 @@
+{
+  "op":"bounce",
+  "a":{"position":[-2,0,2],"velocity":[3,0,0]},
+  "b":{"position":[2,0,2],"velocity":[-3,0,0]},
+  "field":[0,0,"-9.81"], "radius_a":"1/2", "radius_b":"1/2",
+  "mass_a":1, "mass_b":1, "restitution":1, "time":"1/2"
+}

@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Drag a bead, race five beads or catch the instant between two frames. An interactive physics playground powered by ProofMotion.">
+<meta name="theme-color" content="#f9f9f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Broken Circle · ProofMotion Playground</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23085e5a'/%3E%3Cg stroke='%23f4faee' stroke-width='3' fill='none' transform='rotate(-35 32 32)'%3E%3Cellipse cx='32' cy='32' rx='25' ry='12'/%3E%3Cellipse cx='32' cy='32' rx='15' ry='23'/%3E%3C/g%3E%3Ccircle cx='52' cy='18' r='6' fill='%23ffe4a1'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{
+ --page:#f9faf7; --ink:#172623; --muted:#586661; --soft:#697970;
+ --line:#dde3dd; --accent:#006b62; --pale:#dbf2eb; --aqua:#98f4e9;
+ --editorial:Georgia,"Times New Roman",serif; --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ color-scheme:light; font-family:var(--body); background:var(--page); color:var(--ink);
+ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body,p,h1,h2,h3,figure,button,input{margin:0} body{min-height:100svh} body.zoom{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;background:none;border:0;padding:0;border-radius:6px;touch-action:manipulation;transition:color .16s,background-color .16s,box-shadow .18s,opacity .15s,transform .15s}
+button:disabled{cursor:default;opacity:.38}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,label:has(select:focus-visible),a:focus-visible{outline:3px solid #118e80;outline-offset:4px}
+[hidden]{display:none!important}
+.definitions,.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{display:block;flex:none;width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+.small{width:16px;height:16px}
+.ic{width:40px;height:40px;border-radius:50%;flex:none}
+.wrap{max-width:1580px;margin:auto;width:91.5%}
+header{border-bottom:1px solid var(--line);position:relative;z-index:3}
+.nav,nav,.wordmark,.exp-select,.view-switch,.transport,.timeline,.speed,.experiment-n,.control-label,.bounds,.environment,.selectField,.finding-head,.times,.next-lab,.menu-trigger,footer{display:flex;align-items:center}
+.nav{justify-content:space-between;height:clamp(70px,8.8svh,88px)}
+.wordmark{letter-spacing:-.049em;font-size:clamp(19px,1.5vw,24px);font-weight:660}
+.logo{width:1.75em;height:1.75em;margin-right:10px;color:var(--accent)}
+.wordmark i,nav>i{width:1px;height:22px;margin:0 17px;background:#d7deda}
+.edition{color:#64736c;font-weight:400;font-size:.88em;letter-spacing:-.031em}
+nav{gap:3px}
+nav>i{margin:0 9px}
+nav .ic:hover,.menu-trigger:hover,.dismiss:hover{background:#e9eee9}
+.menu-trigger{font-size:14px;font-weight:550;letter-spacing:-.01em;padding:11px 12px;gap:10px}
+.menu-trigger .icon:first-child{width:18px;height:18px}
+.menu-trigger[aria-expanded=true] .small{transform:rotate(180deg)}
+.exp-select{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 9px);background:white;width:330px;padding:10px;border-radius:18px;box-shadow:0 12px 45px #06252321,0 2px 8px #0625230b;border:1px solid #dfebe5;z-index:100;animation:drop .18s}
+@keyframes drop{from{transform:translateY(-6px);opacity:.25}}
+.menu p{font-size:11px;font-weight:600;color:#5a7069;text-transform:uppercase;letter-spacing:.11em;padding:9px 9px 12px}
+.pick{width:100%;justify-content:flex-start;gap:12px;padding:9px;font-size:15px;text-align:left;font-weight:550;letter-spacing:-.025em;line-height:1.3;border-radius:11px}
+.pick canvas{width:68px;flex:none;border-radius:8px}.pick small{display:block;font-size:12px;margin-bottom:4px;color:#67827b;font-weight:480;letter-spacing:0}
+.pick .icon{margin-left:auto;opacity:0;stroke-width:2;color:var(--accent)}
+.pick[aria-current=true] .icon{opacity:1}
+.pick:hover{background:#f2f5f2}.pick[aria-current=true]{background:#e8f5ef}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,27.4vw,420px);column-gap:clamp(42px,4.1vw,76px);align-items:stretch;padding-right:clamp(8px,1.3vw,36px);margin-top:clamp(26px,4.2svh,53px)}
+.stage{isolation:isolate;position:relative;overflow:hidden;border-radius:22px;color:white;background-color:#0a201f;min-height:clamp(568px,calc(100svh - 244px),850px);box-shadow:0 10px 27px -21px #071b1eb0,0 1px 2px #04141118;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage:after{position:absolute;inset:auto 0 0;height:140px;content:"";background:linear-gradient(0deg,#020d0efa,#020d0ee5 33%,#020d0e00);pointer-events:none;z-index:0}
+#picture{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:-1}
+#grab{position:absolute;width:62px;height:62px;border-radius:50%;cursor:grab;transform:translate(-50%,-50%);touch-action:none;outline:none;z-index:1}
+#grab.dragging{cursor:grabbing}
+.view-switch{position:absolute;top:21px;left:22px;padding:4px;border:1px solid #c1ede02e;background:#071819a8;border-radius:12px;gap:2px;z-index:2}
+.view{padding:0 12px;color:#c2d3ce;letter-spacing:.006em;font-size:13px;font-weight:500;height:32px;gap:6px;border-radius:8px}
+.view .icon{width:16px;height:16px;stroke-width:1.5}.view:hover{color:white}
+.view[aria-pressed=true]{background:#d1f8ee25;color:#fff;box-shadow:0 1px 5px #0002}
+.expand{position:absolute;top:22px;right:22px;background:#071819a8;color:#eefaf7;border:1px solid #c1ede02e;z-index:2}
+.expand .icon{width:19px;height:19px}
+.stage .ic:not(:disabled):hover,.speed:hover{background-color:#eefaf525}
+.stage button:focus-visible,.stage input:focus-visible,.stage label:has(select:focus-visible){outline-color:#96f5ed}
+.zoom .stage{position:fixed;inset:0;width:100%;height:100dvh;min-height:0;z-index:50;border-radius:0}
+.zoom header,.zoom .inspector,.zoom footer{visibility:hidden}
+.zoom .transport{max-width:1100px;margin:auto}
+.transport{position:absolute;bottom:24px;left:27px;right:27px;gap:10px;z-index:2}
+.play{flex:none;border-radius:30px;font-size:15px;font-weight:600;gap:7px;background:var(--aqua);color:#0c3937;min-width:105px;height:45px;transition:background .24s,transform .2s}
+.play:hover{background:#c8fff2;transform:translateY(-1px)}.play .icon{width:20px;height:20px}
+.transport .ic{color:#e9f1eb}.transport .ic .icon{width:20px;height:20px}
+.transport .step{width:34px}.transport .step .icon{width:18px;height:18px}
+.timeline{justify-content:center;flex:1;min-width:84px;position:relative;margin:0 10px 0 5px}
+#seek{position:relative;z-index:1;width:100%;margin:0}
+input[type=range]{appearance:none;-webkit-appearance:none;outline-offset:2px;cursor:pointer;height:34px;touch-action:pan-y;display:block;background:transparent;letter-spacing:normal;--fill:var(--accent);--rest:#dbe4df;--track:5px;--thumb:17px;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:var(--track);background:linear-gradient(to right,var(--fill) var(--p),var(--rest) var(--p));border-radius:99px}
+input[type=range]::-moz-range-track{height:var(--track);background:linear-gradient(to right,var(--fill) var(--p),var(--rest) var(--p));border-radius:99px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:calc((var(--track) - var(--thumb))/2);height:var(--thumb);width:var(--thumb);border-radius:50%;background:var(--fill);box-shadow:0 0 0 2px var(--page),0 1px 7px #0b53433d;transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;border:none;height:var(--thumb);width:var(--thumb);border-radius:50%;background:var(--fill);box-shadow:0 0 0 2px var(--page),0 1px 7px #0b53433d}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--page),0 0 0 7px #10847722}
+#seek{--fill:var(--aqua);--track:4px;--thumb:13px;--page:#0c2120cc;--rest:#e9fff436}
+#seek::-webkit-slider-thumb{background:#fbfffd}
+#seek::-moz-range-thumb{background:#fbfffd}
+#ticks,.marks{position:absolute;pointer-events:none;left:6.5px;right:6.5px;top:50%;display:flex;justify-content:space-between;align-items:center;transform:translateY(-50%)}
+#ticks i{width:1px;height:12px;background:#c1cac45b;display:block}
+.marks i{position:absolute;width:2px;margin-left:-1px;height:12px;border-radius:3px;background:var(--aqua)}
+.marks i.warm{background:#f9cb8a}
+.marks i.diamond{width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);background:#ffe096;border-radius:1px}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;min-width:60px;letter-spacing:.015em;text-align:right;white-space:nowrap;font-weight:510}
+.selectField,.speed{position:relative;cursor:pointer}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;appearance:none;-webkit-appearance:none}
+option{color:var(--ink);background:white}
+.speed{justify-content:center;gap:4px;font-size:13px;font-weight:520;border:1px solid #eafffa38;border-radius:10px;padding:0 9px;min-width:70px;height:34px;margin-left:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.live{position:absolute;left:50%;transform:translateX(-50%);bottom:81px;text-shadow:0 1px 4px #001b17,0 2px 12px black;white-space:nowrap;color:#e3fcf7;display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.01em;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none;z-index:1}
+.inspector{align-self:center;min-width:0;padding:16px 0 18px;display:flex;flex-direction:column;gap:clamp(24px,3.8svh,44px)}
+.experiment-n{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.145em;color:var(--accent);gap:7px}
+.bar{display:inline-block;width:23px;height:1.5px;background:#108880;margin-right:3px}.count{color:#7d8a83;font-weight:500}
+h1,h2,.result{font-family:var(--editorial);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(37px,3.22vw,53px);line-height:1.075;letter-spacing:-.052em;margin:17px 0 12px;color:#11241f;outline:none}
+#app[data-lab="1"] h1{font-size:clamp(35px,3.04vw,49px);line-height:1.03}
+#question{font-size:clamp(16px,1.22vw,19px);letter-spacing:-.012em;line-height:1.52;color:var(--muted);max-width:37ch;text-wrap:pretty}
+.settings,.finding{border-top:1px solid var(--line);padding-top:clamp(21px,3.2svh,36px)}
+.adjust{margin-bottom:clamp(17px,2.5svh,31px)}
+.control-label,.environment{font-size:15px;letter-spacing:-.017em;font-weight:550}
+.control-label{gap:9px}.control-label output{margin-left:auto;color:var(--accent);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.bead-dot,.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:radial-gradient(ellipse at 34% 21%,#fff 1%,#b5fdf3 8%,#4acfc6 19%,#108681 63%,#084644 73%,#61d6cb 88%)}
+.bead-dot.gold,.dot.gold{background:radial-gradient(ellipse at 29% 21%,#fff 1%,#fff2ba 11%,#eabb64 22%,#bf7628 54%,#764015 77%,#f3bf62 90%)}
+.dot.silver{background:radial-gradient(ellipse at 35% 27%,#fff 3%,#c8d3da 23%,#7c8e91 58%,#485156 77%,#bfcccc 90%)}
+.rail{position:relative;margin-top:7px}
+#shift{position:relative;width:100%;z-index:1;--thumb:18px;--track:5px}
+#origin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#6b9788;width:1.5px;height:13px;border-radius:2px}
+.bounds{justify-content:space-between;padding:0 1px;font-size:12px;color:var(--soft)}
+.bounds button{font-size:12px;color:var(--soft);position:absolute;left:50%;transform:translateX(-50%);height:26px;padding:0 8px}
+.bounds #zero:active{transform:translate(-50%,1px)}
+.bounds button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.bounds{position:relative}
+.environment{justify-content:space-between;gap:12px}
+.selectField{gap:9px;color:var(--ink);border:1px solid #d3dcd7;background:#fff;border-radius:11px;padding:0 13px;height:43px;font-size:14px;font-weight:510;box-shadow:0 1px 2px #09241d07;transition:box-shadow .2s,border-color .2s}
+.selectField:hover{border-color:#7ea9a0;box-shadow:0 2px 2px #10322308}
+.selectField .small{margin-left:3px}
+.selectField em{font-size:12px;font-style:normal;letter-spacing:0;font-weight:450;color:#6a7972;margin-left:5px}
+.planet{width:17px;height:17px;border-radius:100%;overflow:hidden;position:relative;box-shadow:inset -2px -2px 4px #00172e55,inset 1px 1px 3px #fffff599;background:radial-gradient(ellipse at 30% 10%,#66ac73 17%,transparent 19%),radial-gradient(ellipse at 22% 57%,#69ae73 18%,transparent 20%),radial-gradient(ellipse at 93% 42%,#8dba79 26%,transparent 27%),linear-gradient(55deg,#225477,#66c3ec)}
+.planet[data-planet="1"]{background:radial-gradient(circle at 26% 50%,#91908d 18%,transparent 20%),radial-gradient(circle at 76% 54%,#adafab 17%,transparent 19%),#d6d7cf}
+.planet[data-planet="2"]{background:radial-gradient(ellipse at 34% 18%,#cb814f 8%,transparent 13%),radial-gradient(ellipse at 70% 65%,#8b3a20 18%,transparent 26%),#d47653}
+.finding-head{justify-content:space-between;font-size:14px;color:var(--muted);line-height:1.5}
+.explain{color:var(--accent);font-weight:580;font-size:14px;gap:5px}
+.explain:hover,.verify:hover,.bounds button:hover{color:#023d39}
+.explain .icon{transform:rotate(-43deg);stroke-width:1.85}
+.result{font-size:clamp(32px,2.72vw,46px);letter-spacing:-.049em;line-height:1.2;color:var(--ink);margin-top:5px;font-variant-numeric:lining-nums}
+.result.good{color:var(--accent)}
+.times{display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px;margin:12px 0 clamp(16px,2.45svh,28px);font-size:13px;color:var(--muted)}
+.times button{gap:6px;min-width:0;min-height:35px;border:1px solid #d8e1da;background:#ffffff87;letter-spacing:-.012em;border-radius:10px;padding:6px 9px;line-height:1.32;white-space:nowrap}
+.times strong{font-size:inherit;letter-spacing:-.005em;font-weight:560;color:#283e39;font-variant-numeric:tabular-nums}
+.times .small{color:#67827c;width:14px;height:14px;margin-left:1px}
+.times button:hover{color:#024740;border-color:#75ab9e;background:#fff}
+.times:is([data-current=both]) button,.times[data-current=frame] [data-when=frame],.times[data-current=touch] [data-when=touch],.times[data-current=silver] [data-when=silver],.times[data-current=blue] [data-when=blue]{background:#e0f1ed;border-color:#7eaea5;color:#075c55}
+.dot{width:9px;height:9px;flex-shrink:0}
+.finding{container-type:inline-size}
+@container(max-width:355px){
+ .times button{padding:6px 8px;gap:5px}
+ .times{font-size:12px;gap:7px}
+}
+@container(max-width:339px){
+ .times{grid-template-columns:1fr 1fr;justify-content:stretch}
+ .times button{padding:6px 4px;gap:5px}
+ .times .small{display:none}
+}
+@container(max-width:308px){
+ .times span{display:grid;gap:1px;white-space:normal;text-align:left}
+}
+.solve{border:1px solid #b9d6cd;border-radius:13px;background-color:#e4f1eb;color:#045a52;font-weight:580;font-size:15px;gap:11px;width:100%;height:48px;letter-spacing:-.01em}
+.solve .icon{width:19px;height:19px;stroke-width:1.8}.solve:hover{background-color:#d2ebe1;border-color:#a3c7b9}
+footer{justify-content:space-between;gap:25px;padding:clamp(22px,3.6svh,46px) 0}
+.verify{font-size:13px;gap:7px;color:var(--soft);font-weight:450;letter-spacing:-.01em;min-height:41px}
+.verify .icon{color:#40796e;width:18px;height:18px}
+.next-lab{gap:16px;text-align:right}
+.next-lab small{display:block;font-size:12px;color:var(--soft);font-weight:440;letter-spacing:-.003em;margin-bottom:5px}
+.next-lab b{font-size:15px;font-weight:550;letter-spacing:-.02em}
+.next-arr{display:flex;align-items:center;justify-content:center;width:41px;height:41px;border-radius:50%;border:1px solid #d3dbd5;transition:background .18s,transform .22s}
+.next-lab:hover .next-arr{transform:translateX(3px);background:#dfede7;border-color:#b1cbc3}
+.next-lab:hover b{color:var(--accent)}
+/* Contextual explanations and optional controls. */
+dialog{border:none;background:var(--page);color:var(--ink);width:min(540px,calc(100% - 34px));max-height:88dvh;padding:39px 40px;border-radius:22px;box-shadow:0 22px 90px #031d1f40;overscroll-behavior:contain}
+dialog::backdrop{background:#0a24256b;backdrop-filter:blur(6px)}
+dialog[open]{animation:drop .2s ease-out}
+body:has(dialog[open]){overflow:hidden}
+.dismiss{position:absolute;right:17px;top:16px;color:#41524b;width:34px;height:34px}
+dialog .experiment-n{margin-bottom:14px}
+h2{font-size:34px;margin:0 0 16px;letter-spacing:-.048em;line-height:1.08;padding-right:9px}
+dialog p,dialog li{font-size:15px;line-height:1.58;color:#4b5d56;margin-top:12px;text-wrap:pretty}
+dialog strong{font-weight:600;color:#182f29}
+dialog details{border-top:1px solid var(--line);padding:19px 0 0;margin-top:20px;font-size:15px}
+summary{cursor:pointer;color:var(--accent);font-weight:570}
+dialog .solve{margin-top:23px}
+dialog dl{margin:14px 0 0}
+dialog dl>div{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+dialog dd{margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
+kbd{font:500 13px var(--body);border:1px solid #d4ddd9;background:white;padding:3px 6px;display:inline-block;border-radius:5px;box-shadow:0 1px 0 #d7e2dd}
+.formula{font:italic 23px/1.5 var(--editorial);color:#175e55;text-align:center;background:#e7f1ea;margin:13px 0;padding:15px;border-radius:12px}
+dialog .subtle{color:#536b65;font-size:13px;margin-top:10px}
+dialog .math-note{display:flex;gap:9px;align-items:center}
+dt{font-weight:520}
+dialog .fine{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+dialog .preview{position:relative;border-radius:13px;margin:13px 0 20px;overflow:hidden}
+.preview canvas{display:block;width:100%}
+dialog button:focus-visible,dialog summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (min-width:961px) and (max-height:815px) {
+  .nav{height:65px}.workspace{margin-top:23px}
+  .stage{min-height:max(532px,calc(100svh - 198px))}
+  .inspector{gap:23px;padding:9px 0}
+  h1{margin:13px 0 10px}
+  .settings,.finding{padding-top:19px}
+  .adjust{margin-bottom:17px}.times{margin:8px 0 16px}
+  .solve{height:45px}.transport{bottom:20px}
+  footer{padding:23px 0 24px}
+}
+@media (min-width:961px) and (max-height:721px) {
+  .nav{height:59px}.workspace{margin-top:20px}
+  .stage{min-height:max(486px,calc(100svh - 168px))}
+  .inspector{gap:16px;padding:10px 0}
+  h1,#app[data-lab="1"] h1{font-size:36px;margin:10px 0 8px}
+  #question{font-size:15px;line-height:1.4}
+  .settings,.finding{padding-top:15px}
+  .adjust{margin-bottom:12px}.times{margin:3px 0 12px}
+  .result{font-size:32px}.selectField{height:38px}.solve{height:43px}
+  footer{padding:17px 0}
+}
+@media (min-width:961px) and (max-width:1199px) {
+  .wrap{width:94%}.workspace{grid-template-columns:minmax(0,1fr) 315px;gap:30px;padding-right:6px}
+  .stage{max-height:795px;min-height:min(755px,max(557px,calc(100svh - 218px)))}
+  .inspector{gap:24px}
+  #app[data-lab="1"] .play span{display:none}
+  #app[data-lab="1"] .play{min-width:44px}.transport{left:20px;right:20px;gap:7px}
+  .timeline{margin:0 5px}.speed{margin-left:0}
+}
+@media(max-width:960px) {
+  .wrap{width:92%}.nav{height:68px}
+  .workspace{display:flex;flex-direction:column;gap:0;position:relative;margin-top:25px;padding-right:0}
+  .inspector{display:contents}
+  .intro{order:-1;margin-bottom:18px}
+  .experiment-n{font-size:10px}
+  h1,#app[data-lab="1"] h1{font-size:clamp(29px,4.5vw,42px);margin:10px 0 7px;line-height:1.08}
+  #question{max-width:none;font-size:16px;line-height:1.38}
+  .stage{min-height:0;height:clamp(425px,min(69vw,60svh),615px)}
+  .settings,.finding{border-top:none;padding-top:23px;align-self:stretch}
+  .settings{border-bottom:1px solid var(--line);padding-bottom:20px}
+  .adjust{margin:0 0 18px}.times{margin:7px 0 17px}
+  .result{font-size:33px}
+  .transport{left:19px;right:19px;gap:7px;bottom:19px}.play{min-width:92px;height:43px}
+  .view-switch{left:16px;top:16px}.expand{right:16px;top:16px}
+  footer{margin-top:25px;border-top:1px solid var(--line)}
+  .menu{right:-34px}
+}
+@media(min-width:631px) and (max-width:960px){
+  .workspace{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'intro intro' 'scene scene' 'settings finding';column-gap:38px}
+  .intro{grid-area:intro}.stage{grid-area:scene}.settings{grid-area:settings;border-bottom:none}.finding{grid-area:finding}
+  .settings,.finding{padding:28px 0 0}.adjust{margin-bottom:27px}
+  .solve,.selectField{height:43px}.times{margin:6px 0 12px}
+  .result{font-size:30px}
+}
+@media(max-width:630px) {
+  .wrap{width:calc(100% - 36px)}
+  .wordmark{font-size:18px}.logo{width:31px;height:31px;margin-right:7px}
+  .edition,.wordmark i,nav>i{display:none}
+  .nav{height:60px}.menu-trigger{font-size:13px;padding:10px 4px;gap:3px}
+  .menu-trigger .icon:first-child{display:none}
+  nav .ic{width:35px;height:38px}
+  nav{gap:2px}nav .ic .icon{width:19px;height:19px}
+  .menu{right:-75px;width:min(335px,calc(100vw - 28px))}
+  .workspace{margin-top:20px}
+  .intro{margin-left:3px;margin-bottom:16px}
+  h1{font-size:clamp(31px,8.2vw,38px);margin:8px 0 7px}
+  #app[data-lab="1"] h1{font-size:clamp(24px,6.22vw,34px);margin:10px 0 7px}
+  .experiment-n{font-size:10px;gap:5px}.bar{width:17px}
+  #question{font-size:15px;line-height:1.38;max-width:51ch}
+  .stage{border-radius:17px;height:clamp(417px,min(126vw,57svh),551px)}
+  .view-switch{left:12px;top:12px;gap:0;padding:3px;border-radius:10px}
+  .view{height:30px;font-size:12px;padding:0 9px;border-radius:7px}
+  .view .icon{height:15px;width:15px}
+  .expand{top:12px;right:12px;width:37px;height:37px}
+  .play{min-width:89px;height:41px;font-size:14px}
+  .transport{bottom:14px;left:17px;right:17px;gap:2px 6px;display:grid;grid-template-columns:auto auto auto auto 1fr auto;align-items:center}
+  .timeline{margin:0 3px 0 0;min-width:0;grid-column:1/6;grid-row:1}
+  #clock{grid-column:6;grid-row:1;min-width:49px;font-size:12px;letter-spacing:0}
+  .speed{grid-column:6;grid-row:2;padding:0 7px;min-width:51px;height:35px;gap:1px;margin-left:0;font-size:13px}
+  .speed .small{width:13px;height:13px}
+  .transport .ic{width:36px;height:40px}
+  .transport .step .icon{width:17px;height:17px}
+  .live{font-size:12px;bottom:96px}
+  .settings,.finding{padding:22px 3px 0}
+  .settings{padding-bottom:18px}
+  .control-label,.environment,.control-label output{font-size:15px}
+  .rail{margin-top:3px}
+  .bounds{margin-top:1px}
+  .selectField{height:41px;font-size:14px}
+  .adjust{margin-bottom:15px}
+  .finding{padding-top:17px}.result{font-size:33px;margin-top:3px}.times{margin:7px 0 14px}
+  footer{flex-direction:column-reverse;padding:19px 0 14px;gap:11px;margin-top:24px}
+  .next-lab{width:100%;justify-content:space-between;text-align:left;min-height:51px}
+  .verify{font-size:12px}.verify .icon{width:15px;height:15px}
+  dialog{padding:33px 23px 27px;border-radius:18px}
+  dialog p{font-size:14px}dialog h2{font-size:30px}
+}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 28px)}
+  .wordmark{font-size:16px}.logo{width:27px;margin-right:5px}
+  nav .ic{width:32px}.menu-trigger{font-size:12px}
+  .transport{left:12px;right:12px;gap:0 3px}.transport .ic{width:32px}.play{min-width:78px}
+  .environment{font-size:14px}.selectField{gap:5px;padding:0 8px}
+  .adjust{margin-bottom:19px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .zoom .stage{height:100dvh}
+  .zoom .live{bottom:57px}
+  .zoom .transport{display:flex;gap:4px}
+  .zoom .transport .play{min-width:41px}
+  .zoom .transport .play span{display:none}
+  .zoom .transport .timeline{flex:1}
+  .zoom .transport .speed{margin-left:6px}
+  .zoom .stage:after{height:90px}
+  .zoom .view-switch{left:14px;top:14px}
+  .zoom .transport{bottom:10px}
+  .zoom .play{height:40px}
+}
+
+/* Visual explanations. On small screens leave space for the full millisecond stamp. */
+.lesson{font-size:13px;background:#edf3ef;border:1px solid #dee8e0;border-radius:13px;padding:16px 18px;margin:17px 0;font-variant-numeric:tabular-nums}
+.exposure{position:relative;padding:50px 20px 13px}
+.exposure button{font-size:13px;border-radius:6px;white-space:nowrap;color:#17564f}
+.exposure button:hover{text-decoration:underline;text-underline-offset:3px}
+.exposure .instant{position:absolute;left:clamp(83px,var(--instant),100% - 83px);transform:translateX(-50%);top:10px;font-weight:590;height:30px;color:#7c4b0a;background:#fff4d9;padding:0 11px;border:1px solid #ecdbb3;border-radius:20px}
+.exposure .instant:active:not(:disabled){transform:translate(-50%,1px)}
+.ruler{position:relative;height:2px;background-color:#789a92;margin:0 2px 13px}
+.ruler:before,.ruler:after{content:'';position:absolute;top:-5px;background:#3d766b;width:2px;height:12px}
+.ruler:before{left:-1px}.ruler:after{right:-1px}
+.ruler i{width:12px;height:12px;border:2px solid #f9faf7;background:#c28b37;position:absolute;top:-5px;left:calc(var(--instant) - 6px);border-radius:50%;box-shadow:0 1px 4px #522e1639;z-index:1}
+.exposures{display:flex;justify-content:space-between}
+.exposures button{display:grid;gap:3px;text-align:left}
+.exposures button:last-child{text-align:right}
+.exposures span{font-size:12px;color:#415f54}
+.distance>span{display:block;color:#425d53;font-weight:540;margin-bottom:14px}
+.gauge{display:grid;grid-template-columns:42px auto 55px;align-items:center;gap:9px;margin-top:9px;color:#24433c}
+.gauge>div{height:5px;background:#d6e2da;border-radius:5px}
+.gauge i{display:block;height:100%;border-radius:5px;background:#16786f;position:relative}
+.gauge.silver i{background:#839398}
+.gauge i:after{content:'';position:absolute;top:-3px;right:-5.5px;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px #edf3ef;background:inherit}
+.gauge strong{font-size:12px;text-align:right}
+.reset-lab{width:100%;font-weight:540;color:#356a61;min-height:36px;margin-top:9px;font-size:14px}
+.reset-lab:hover{background:#ecf2ec}
+#reveal{pointer-events:auto;display:inline-flex;color:#99efe3;gap:4px;font-size:inherit;font-weight:560;height:28px;padding:0 5px;background:#041717be;border-radius:6px}
+#reveal:hover{background:#214845}
+#reveal .small{height:14px;width:14px}
+.live:has(#reveal:not([hidden])){bottom:71px;background:#051719e6;border-radius:7px;padding:0 6px 0 10px;gap:6px}
+@media(max-width:630px){.live:has(#reveal:not([hidden])){bottom:89px}}
+@media(orientation:landscape) and (max-height:520px){.zoom .live:has(#reveal:not([hidden])){bottom:51px}}
+@media(max-width:380px){.lesson{padding-left:12px;padding-right:12px}.exposures span{font-size:11px}.gauge{gap:6px}}
+
+@media(min-width:631px) and (max-height:760px){
+ dialog{padding:26px 32px;max-height:92dvh}
+ dialog h2{font-size:31px;margin-bottom:12px}
+ dialog p,dialog li{font-size:14px;line-height:1.49}
+ dialog .solve{margin-top:17px}
+ dialog .lesson{margin:13px 0}
+}
+@media(max-width:630px){
+ dialog .dismiss{right:10px;top:10px}
+ dialog{max-height:91dvh}
+}
+@media(prefers-reduced-motion:reduce){*, *:before, *:after{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){input[type=range]{appearance:auto}#picture{forced-color-adjust:none}.stage{border:1px solid ButtonText}}
+
+</style>
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8a1.2 1.2 0 0 1 1.82-1L20 11a1.2 1.2 0 0 1 0 2L8.82 20.2a1.2 1.2 0 0 1-1.82-1Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 11a8.6 8.6 0 1 1 2.45 7.15M3.5 4.6v6.5H10"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.6 8a6 6 0 0 1 0 8M18.8 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="i-open" viewBox="0 0 24 24"><path d="M15 4h5v5M4 9V4h5m6 16h5v-5M4 15v5h5"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M20 9h-5V4m-6 0v5H4m11 11v-5h5M4 15h5v5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M5 5v14m14 0V5L9 12Z"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M19 5v14M5 19V5l10 7Z"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6a10 10 0 0 0-9-1v14a10 10 0 0 1 9 1 10 10 0 0 1 9-1V5a10 10 0 0 0-9 1Zm0 0v14"/></symbol>
+ <symbol id="i-set" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="m6.6 13-4 7.5h8Z"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-proof" viewBox="0 0 24 24"><path d="M12 2.6a22 22 0 0 1 8 3v6.1c0 5.9-8 9.7-8 9.7s-8-3.8-8-9.7V5.6a22 22 0 0 1 8-3ZM8.4 11.8l2.5 2.6 4.9-5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.1 9.3a3 3 0 1 1 4.6 2.45A3.3 3.3 0 0 0 12 14.3M12 17v.1"/></symbol>
+ <symbol id="i-tie" viewBox="0 0 24 24"><path d="M11 3v3m0 12v3M3 12h6m6 0h6m-15-3 3 3-3 3m12-6-3 3 3 3M11 9v6"/></symbol>
+ <symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></symbol>
+ <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.4" r="8"/><path d="M12 13.4V9m-2.5-7h5M12 2v3m6 2 2-2"/></symbol>
+ <symbol id="i-3d" viewBox="0 0 24 24"><path d="M12 2.5 21 7.4v9.2L12 21.5 3 16.6V7.4Zm0 19V12L3 7.4M12 12l9-4.6"/></symbol>
+ <symbol id="i-front" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 21V3M4 8l8 13 8-13"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><circle cx="12" cy="13.5" r="4"/><path d="M8 6l2-3h4l2 3"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 14C7 14 6 6 12 6s5 12 10 12"/></symbol>
+ <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs>
+</svg>
+<header>
+  <div class="wrap nav">
+    <div class="wordmark" aria-label="ProofMotion Playground">
+      <svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.25" transform="rotate(-38 22 22)">
+          <ellipse cx="22" cy="22" rx="22" ry="10.2"/>
+          <ellipse cx="22" cy="22" rx="14.3" ry="19.3"/>
+        </g>
+        <circle cx="36" cy="10.4" r="4.6" fill="currentColor" stroke="var(--page)" stroke-width="1.55"/>
+      </svg>
+      <span>ProofMotion</span><i></i><span class="edition">Playground</span>
+    </div>
+    <nav aria-label="Playground">
+      <div class="exp-select">
+       <button type="button" class="menu-trigger" id="experimentMenu" aria-haspopup="true" aria-expanded="false" aria-controls="picker"><svg class="icon"><use href="#i-set"/></svg>Experiments<svg class="icon small"><use href="#i-down"/></svg></button>
+       <div class="menu" id="picker" hidden>
+        <p>Choose an experiment</p>
+        <button class="pick" data-exp="0"><canvas width="136" height="94" aria-hidden="true"></canvas><span><small>01 · Gravity</small>The Broken Circle</span><svg class="icon"><use href="#i-tick"/></svg></button>
+        <button class="pick" data-exp="1"><canvas width="136" height="94" aria-hidden="true"></canvas><span><small>02 · Timing</small>The Collision Between Frames</span><svg class="icon"><use href="#i-tick"/></svg></button>
+       </div>
+      </div>
+      <i></i>
+      <button id="sound" class="ic" aria-label="Sound" aria-pressed="false" title="Turn sound on"><svg class="icon"><use href="#i-quiet"/></svg></button>
+      <button class="ic" id="help" aria-label="How to play" title="How to play"><svg class="icon"><use href="#i-help"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap">
+  <section class="workspace" aria-labelledby="title">
+    <div class="stage" id="stage" aria-label="Simulation">
+      <canvas id="picture" role="img" aria-label="Five glass beads on separate rails that appear to converge at the bottom of a circle."></canvas>
+      <div class="view-switch" role="group" aria-label="View">
+        <button class="view" id="view0" aria-pressed="true"><svg class="icon"><use href="#i-front"/></svg><span>Front</span></button>
+        <button class="view" id="view1" aria-pressed="false"><svg class="icon"><use href="#i-3d"/></svg><span>3D</span></button>
+      </div>
+      <button id="expand" class="ic expand" title="Expand view" aria-label="Expand view" aria-pressed="false"><svg class="icon"><use href="#i-open"/></svg></button>
+      <div class="live" id="live" hidden><span id="liveText"></span><button id="reveal" hidden><svg class="icon small"><use href="#i-3d"/></svg>See in 3D</button></div>
+      <div id="grab" role="slider" tabindex="0" aria-label="Blue bead starting position" aria-orientation="horizontal" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="-50" aria-valuetext="5 cm left" aria-describedby="dragHelp"></div>
+      <span class="sr" id="dragHelp">Use the arrow keys to move horizontally. Home and End go to the limits.</span>
+      <div class="transport">
+        <button id="play" class="play" aria-label="Play" title="Play (space)"><svg class="icon"><use href="#i-play"/></svg><span>Play</span></button>
+        <button id="reset" class="ic" aria-label="Reset time" title="Reset time (R)"><svg class="icon"><use href="#i-reset"/></svg></button>
+        <button class="ic step" id="previous" aria-label="Previous frame" title="Previous camera frame" hidden><svg class="icon"><use href="#i-left"/></svg></button>
+        <button class="ic step" id="following" aria-label="Next frame" title="Next camera frame" hidden><svg class="icon"><use href="#i-right"/></svg></button>
+        <div id="timeline" class="timeline">
+          <div id="ticks" aria-hidden="true"></div>
+          <div class="marks" id="markers" aria-hidden="true"></div>
+          <input id="seek" type="range" aria-label="Time" min="0" value="0" max="1000000" step="1">
+        </div>
+        <output id="clock" for="seek" aria-live="off">0.000 s</output>
+        <label class="speed" title="Playback speed">
+          <span id="speedText">0.2×</span><svg class="icon small"><use href="#i-down"/></svg>
+          <select aria-label="Playback speed" id="speed">
+            <option value="0.05">0.05×</option><option value="0.1">0.1×</option><option value="0.2" selected>0.2×</option><option value="0.5">0.5×</option><option value="1">1× real time</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <aside class="inspector">
+     <div class="intro">
+       <div class="experiment-n"><span class="bar"></span><span id="number">Experiment 01</span><span class="count"> / 02</span></div>
+       <h1 id="title" tabindex="-1">The Broken Circle</h1>
+       <p id="question">Five beads, five slopes. Can you get them to the bottom at the same time?</p>
+     </div>
+     <div class="settings">
+       <div class="adjust">
+        <label for="shift" class="control-label"><span class="bead-dot" id="beadDot"></span><span id="shiftLabel">Blue bead</span><output for="shift" id="amount">5 cm left</output></label>
+        <div class="rail"><div id="origin"></div>
+          <input id="shift" type="range" aria-label="Move blue bead" min="-100" max="100" step="1" value="-50" aria-describedby="bounds">
+        </div>
+        <div class="bounds" id="bounds"><span>Left</span><button id="zero" title="Return to the original position">Center</button><span>Right</span></div>
+       </div>
+       <div class="environment">
+         <span id="selectorLabel">Gravity</span>
+         <label class="selectField" id="field">
+           <span class="planet" id="planet" aria-hidden="true"></span>
+           <span id="selectedOption"></span>
+           <svg class="icon small"><use href="#i-down"/></svg>
+           <select id="choose" aria-labelledby="selectorLabel"></select>
+         </label>
+       </div>
+     </div>
+     <section class="finding" aria-label="Result">
+       <div class="finding-head"><span id="eyeline">Blue bead finishes</span><button class="explain" id="why" aria-haspopup="dialog">Why?<svg class="icon small"><use href="#i-next"/></svg></button></div>
+       <div class="result" id="result" role="status" aria-atomic="true"></div>
+       <div id="times" class="times" role="group" aria-label="Jump to an instant"></div>
+       <button class="solve" id="solve"><svg class="icon"><use href="#i-tie"/></svg><span>Make it a tie</span></button>
+     </section>
+    </aside>
+  </section>
+  <footer>
+   <button class="verify" id="proof" aria-haspopup="dialog"><svg class="icon"><use href="#i-proof"/></svg><span>How the physics is checked</span></button>
+   <button id="nextLab" class="next-lab"><span><small id="nextLabel">Next experiment</small><b id="nextTitle">The Collision Between Frames</b></span><span class="next-arr"><svg class="icon"><use href="#i-next"/></svg></span></button>
+  </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <button id="close" class="ic dismiss" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  <div class="experiment-n"><span class="bar"></span><span id="dialogTag"></span></div>
+  <h2 id="dialogTitle"></h2>
+  <div id="dialogBody"></div>
+</dialog>
+<noscript>Enable JavaScript to play with these two experiments.</noscript>
+<script>"use strict";
+(()=>{
+const REFERENCE={"targets":[["1/4",[[1,1,1,1,"-1/2"],[2,2,2,2,"-1/2"],[4,4,4,4,"-1/2"],[6,6,6,6,"-1/2"],[12,12,12,12,"-1/2"],[15,15,15,15,"-1/2"],[30,30,30,30,"-1/2"],[60,60,60,60,"-1/2"],[120,120,120,120,"-1/2"],[500,500,500,500,"-1/2"]]],["51/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,12,12,"-1/2"],[15,16,15,15,"-1/2"],[30,31,30,30,"-1/2"],[60,61,61,61,"-3479/7200"],[121,122,121,121,"-14159/28800"],[504,505,505,505,"-9799/20000"]]],["13/50",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,12,12,"-1/2"],[15,16,15,15,"-1/2"],[30,31,31,31,"-839/1800"],[61,62,61,61,"-3479/7200"],[122,123,122,122,"-3479/7200"],[509,510,510,510,"-2399/5000"]]],["53/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,12,12,"-1/2"],[15,16,15,15,"-1/2"],[30,31,31,31,"-839/1800"],[61,62,62,62,"-839/1800"],[123,124,124,124,"-839/1800"],[514,515,515,515,"-9391/20000"]]],["27/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,12,12,"-1/2"],[15,16,16,16,"-97/225"],[31,32,31,31,"-839/1800"],[62,63,62,62,"-839/1800"],[124,125,125,125,"-527/1152"],[519,520,520,520,"-287/625"]]],["11/40",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,13,13,"-119/288"],[15,16,16,16,"-97/225"],[31,32,31,31,"-839/1800"],[62,63,63,63,"-359/800"],[125,126,126,126,"-359/800"],[524,525,524,524,"-14089/31250"]]],["7/25",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,13,13,"-119/288"],[15,16,16,16,"-97/225"],[31,32,32,32,"-97/225"],[63,64,63,63,"-359/800"],[126,127,127,127,"-12671/28800"],[529,530,529,529,"-220159/500000"]]],["57/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,13,13,"-119/288"],[16,17,16,16,"-97/225"],[32,33,32,32,"-97/225"],[64,65,64,64,"-97/225"],[128,129,128,128,"-97/225"],[533,534,534,534,"-53711/125000"]]],["29/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,6,6,"-1/2"],[12,13,13,13,"-119/288"],[16,17,16,16,"-97/225"],[32,33,32,32,"-97/225"],[64,65,65,65,"-119/288"],[129,130,129,129,"-1351/3200"],[538,539,539,539,"-209479/500000"]]],["59/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,7,7,"-23/72"],[13,14,13,13,"-119/288"],[16,17,16,16,"-97/225"],[32,33,33,33,"-79/200"],[65,66,65,65,"-119/288"],[130,131,130,130,"-119/288"],[543,544,543,543,"-205151/500000"]]],["3/10",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,7,7,"-23/72"],[13,14,13,13,"-119/288"],[16,17,16,16,"-97/225"],[32,33,33,33,"-79/200"],[65,66,66,66,"-79/200"],[131,132,131,131,"-11639/28800"],[547,548,548,548,"-12481/31250"]]],["61/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,7,7,"-23/72"],[13,14,13,13,"-119/288"],[16,17,17,17,"-161/450"],[33,34,33,33,"-79/200"],[66,67,66,66,"-79/200"],[132,133,133,133,"-11111/28800"],[552,553,552,552,"-6103/15625"]]],["31/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,7,7,"-23/72"],[13,14,13,13,"-119/288"],[16,17,17,17,"-161/450"],[33,34,33,33,"-79/200"],[66,67,67,67,"-2711/7200"],[133,134,134,134,"-2711/7200"],[556,557,557,557,"-189751/500000"]]],["63/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,4,4,"-1/2"],[6,7,7,7,"-23/72"],[13,14,13,13,"-119/288"],[16,17,17,17,"-161/450"],[33,34,34,34,"-161/450"],[67,68,67,67,"-2711/7200"],[134,135,135,135,"-47/128"],[561,562,561,561,"-185279/500000"]]],["8/25",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[6,7,7,7,"-23/72"],[13,14,14,14,"-23/72"],[16,17,17,17,"-161/450"],[33,34,34,34,"-161/450"],[67,68,68,68,"-161/450"],[135,136,136,136,"-161/450"],[565,566,566,566,"-44911/125000"]]],["13/40",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[6,7,7,7,"-23/72"],[13,14,14,14,"-23/72"],[17,18,17,17,"-161/450"],[34,35,34,34,"-161/450"],[68,69,68,68,"-161/450"],[136,137,137,137,"-10031/28800"],[570,571,570,570,"-1751/5000"]]],["33/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[6,7,7,7,"-23/72"],[13,14,14,14,"-23/72"],[17,18,17,17,"-161/450"],[34,35,34,34,"-161/450"],[68,69,69,69,"-271/800"],[137,138,138,138,"-271/800"],[574,575,574,574,"-42631/125000"]]],["67/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[6,7,7,7,"-23/72"],[13,14,14,14,"-23/72"],[17,18,17,17,"-161/450"],[34,35,35,35,"-23/72"],[69,70,69,69,"-271/800"],[138,139,139,139,"-9479/28800"],[578,579,579,579,"-164759/500000"]]],["17/50",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[6,7,7,7,"-23/72"],[13,14,14,14,"-23/72"],[17,18,17,17,"-161/450"],[34,35,35,35,"-23/72"],[69,70,70,70,"-23/72"],[139,140,140,140,"-23/72"],[583,584,583,583,"-160111/500000"]]],["69/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,14,14,"-23/72"],[17,18,18,18,"-7/25"],[35,36,35,35,"-23/72"],[70,71,70,70,"-23/72"],[140,141,141,141,"-991/3200"],[587,588,587,587,"-155431/500000"]]],["7/20",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,14,14,"-23/72"],[17,18,18,18,"-7/25"],[35,36,35,35,"-23/72"],[70,71,71,71,"-2159/7200"],[141,142,142,142,"-2159/7200"],[591,592,592,592,"-4673/15625"]]],["71/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,14,14,"-23/72"],[17,18,18,18,"-7/25"],[35,36,36,36,"-7/25"],[71,72,71,71,"-2159/7200"],[142,143,143,143,"-8351/28800"],[595,596,596,596,"-9049/31250"]]],["9/25",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,14,14,"-23/72"],[18,18,18,18,"-7/25"],[36,36,36,36,"-7/25"],[72,72,72,72,"-7/25"],[144,144,144,144,"-7/25"],[600,600,600,600,"-7/25"]]],["73/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,14,14,"-23/72"],[18,19,18,18,"-7/25"],[36,37,36,36,"-7/25"],[72,73,72,72,"-7/25"],[144,145,145,145,"-311/1152"],[604,605,604,604,"-8449/31250"]]],["37/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,15,15,"-7/32"],[18,19,18,18,"-7/25"],[36,37,36,36,"-7/25"],[72,73,73,73,"-1871/7200"],[145,146,146,146,"-1871/7200"],[608,609,608,608,"-4073/15625"]]],["3/8",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,15,15,"-7/32"],[18,19,18,18,"-7/25"],[36,37,37,37,"-431/1800"],[73,74,73,73,"-1871/7200"],[146,147,147,147,"-799/3200"],[612,613,612,612,"-7841/31250"]]],["19/50",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,15,15,"-7/32"],[18,19,18,18,"-7/25"],[36,37,37,37,"-431/1800"],[73,74,74,74,"-431/1800"],[147,148,148,148,"-431/1800"],[616,617,616,616,"-3767/15625"]]],["77/200",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,15,15,"-7/32"],[18,19,19,19,"-89/450"],[37,38,37,37,"-431/1800"],[74,75,74,74,"-431/1800"],[148,149,149,149,"-6599/28800"],[620,621,620,620,"-289/1250"]]],["39/100",[[1,2,1,1,"-1/2"],[2,3,2,2,"-1/2"],[4,5,5,5,"-7/32"],[7,8,7,7,"-23/72"],[14,15,15,15,"-7/32"],[18,19,19,19,"-89/450"],[37,38,37,37,"-431/1800"],[74,75,75,75,"-7/32"],[149,150,150,150,"-7/32"],[624,625,624,624,"-3457/15625"]]],["79/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,15,15,"-7/32"],[18,19,19,19,"-89/450"],[37,38,38,38,"-89/450"],[75,76,75,75,"-7/32"],[150,151,151,151,"-5999/28800"],[628,629,628,628,"-6601/31250"]]],["2/5",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,15,15,"-7/32"],[18,19,19,19,"-89/450"],[37,38,38,38,"-89/450"],[75,76,76,76,"-89/450"],[151,152,152,152,"-89/450"],[632,633,632,632,"-3143/15625"]]],["81/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,15,15,"-7/32"],[19,20,19,19,"-89/450"],[38,39,38,38,"-89/450"],[76,77,76,76,"-89/450"],[152,153,153,153,"-599/3200"],[636,637,636,636,"-5969/31250"]]],["41/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,15,15,"-7/32"],[19,20,19,19,"-89/450"],[38,39,38,38,"-89/450"],[76,77,77,77,"-1271/7200"],[153,154,154,154,"-1271/7200"],[640,641,640,640,"-113/625"]]],["83/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,15,15,"-7/32"],[19,20,19,19,"-89/450"],[38,39,39,39,"-31/200"],[77,78,77,77,"-1271/7200"],[154,155,155,155,"-191/1152"],[644,645,644,644,"-5329/31250"]]],["21/50",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,16,16,"-1/9"],[19,20,19,19,"-89/450"],[38,39,39,39,"-31/200"],[77,78,78,78,"-31/200"],[155,156,156,156,"-31/200"],[648,649,648,648,"-2503/15625"]]],["17/40",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,16,16,"-1/9"],[19,20,20,20,"-1/9"],[39,40,39,39,"-31/200"],[78,79,78,78,"-31/200"],[156,157,156,156,"-31/200"],[651,652,652,652,"-4681/31250"]]],["43/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,16,16,"-1/9"],[19,20,20,20,"-1/9"],[39,40,39,39,"-31/200"],[78,79,79,79,"-959/7200"],[157,158,157,157,"-4151/28800"],[655,656,656,656,"-2177/15625"]]],["87/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,16,16,"-1/9"],[19,20,20,20,"-1/9"],[39,40,40,40,"-1/9"],[79,80,79,79,"-959/7200"],[158,159,158,158,"-959/7200"],[659,660,660,660,"-161/1250"]]],["11/25",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[7,8,8,8,"-1/9"],[15,16,16,16,"-1/9"],[19,20,20,20,"-1/9"],[39,40,40,40,"-1/9"],[79,80,80,80,"-1/9"],[159,160,159,159,"-391/3200"],[663,664,663,663,"-60431/500000"]]],["89/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,20,20,"-1/9"],[40,41,40,40,"-1/9"],[80,81,80,80,"-1/9"],[160,161,160,160,"-1/9"],[667,668,667,667,"-55111/500000"]]],["9/20",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,20,20,"-1/9"],[40,41,40,40,"-1/9"],[80,81,80,80,"-1/9"],[160,161,161,161,"-2879/28800"],[670,671,671,671,"-49759/500000"]]],["91/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,20,20,"-1/9"],[40,41,40,40,"-1/9"],[80,81,81,81,"-71/800"],[161,162,162,162,"-71/800"],[674,675,675,675,"-71/800"]]],["23/50",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,20,20,"-1/9"],[40,41,41,41,"-119/1800"],[81,82,81,81,"-71/800"],[162,163,163,163,"-2231/28800"],[678,679,678,678,"-10079/125000"]]],["93/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,20,20,"-1/9"],[40,41,41,41,"-119/1800"],[81,82,82,82,"-119/1800"],[163,164,164,164,"-119/1800"],[681,682,682,682,"-8719/125000"]]],["47/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,5,5,"-7/32"],[8,9,8,8,"-1/9"],[16,17,16,16,"-1/9"],[20,21,21,21,"-1/50"],[41,42,41,41,"-119/1800"],[82,83,82,82,"-119/1800"],[164,165,165,165,"-7/128"],[685,686,686,686,"-7351/125000"]]],["19/40",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[20,21,21,21,"-1/50"],[41,42,41,41,"-119/1800"],[82,83,83,83,"-311/7200"],[165,166,165,165,"-7/128"],[689,690,689,689,"-25279/500000"]]],["12/25",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[20,21,21,21,"-1/50"],[41,42,42,42,"-1/50"],[83,84,83,83,"-311/7200"],[166,167,166,166,"-311/7200"],[692,693,693,693,"-19751/500000"]]],["97/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[20,21,21,21,"-1/50"],[41,42,42,42,"-1/50"],[83,84,84,84,"-1/50"],[167,168,167,167,"-911/28800"],[696,697,696,696,"-487/15625"]]],["49/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[21,21,21,21,"-1/50"],[42,42,42,42,"-1/50"],[84,84,84,84,"-1/50"],[168,168,168,168,"-1/50"],[700,700,700,700,"-1/50"]]],["99/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[21,22,21,21,"-1/50"],[42,43,42,42,"-1/50"],[84,85,84,84,"-1/50"],[168,169,169,169,"-239/28800"],[703,704,704,704,"-137/15625"]]],["1/2",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,8,8,"-1/9"],[16,17,17,17,"1/288"],[21,22,21,21,"-1/50"],[42,43,42,42,"-1/50"],[84,85,85,85,"1/288"],[169,170,170,170,"1/288"],[707,708,707,707,"-151/500000"]]],["101/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,21,21,"-1/50"],[42,43,43,43,"49/1800"],[85,86,85,85,"1/288"],[170,171,171,171,"49/3200"],[710,711,711,711,"5521/500000"]]],["51/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,21,21,"-1/50"],[42,43,43,43,"49/1800"],[85,86,86,86,"49/1800"],[171,172,171,171,"49/3200"],[714,715,714,714,"2449/125000"]]],["103/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,22,22,"17/225"],[43,44,43,43,"49/1800"],[86,87,86,86,"49/1800"],[172,173,172,172,"49/1800"],[717,718,718,718,"3881/125000"]]],["13/25",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,22,22,"17/225"],[43,44,43,43,"49/1800"],[86,87,87,87,"41/800"],[173,174,173,173,"1129/28800"],[721,722,721,721,"19841/500000"]]],["21/40",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,22,22,"17/225"],[43,44,43,43,"49/1800"],[86,87,87,87,"41/800"],[173,174,174,174,"41/800"],[724,725,725,725,"41/800"]]],["53/100",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,17,17,"1/288"],[21,22,22,22,"17/225"],[43,44,44,44,"17/225"],[87,88,87,87,"41/800"],[174,175,175,175,"73/1152"],[728,729,728,728,"937/15625"]]],["107/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[21,22,22,22,"17/225"],[43,44,44,44,"17/225"],[87,88,88,88,"17/225"],[175,176,176,176,"17/225"],[731,732,731,731,"34361/500000"]]],["27/50",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[22,23,22,22,"17/225"],[44,45,44,44,"17/225"],[88,89,88,88,"17/225"],[176,177,176,176,"17/225"],[734,735,735,735,"1609/20000"]]],["109/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[22,23,22,22,"17/225"],[44,45,44,44,"17/225"],[88,89,89,89,"721/7200"],[177,178,177,177,"281/3200"],[738,739,738,738,"11161/125000"]]],["11/20",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[22,23,22,22,"17/225"],[44,45,44,44,"17/225"],[88,89,89,89,"721/7200"],[177,178,178,178,"721/7200"],[741,742,742,742,"12641/125000"]]],["111/200",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[22,23,22,22,"17/225"],[44,45,45,45,"1/8"],[89,90,89,89,"721/7200"],[178,179,179,179,"3241/28800"],[744,745,745,745,"2201/20000"]]],["14/25",[[1,2,1,1,"-1/2"],[2,3,3,3,"1/8"],[5,6,6,6,"1/8"],[8,9,9,9,"1/8"],[17,18,18,18,"1/8"],[22,23,22,22,"17/225"],[44,45,45,45,"1/8"],[89,90,90,90,"1/8"],[179,180,180,180,"1/8"],[748,749,748,748,"3719/31250"]]],["113/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[22,23,23,23,"79/450"],[45,46,45,45,"1/8"],[90,91,90,90,"1/8"],[180,181,180,180,"1/8"],[751,752,752,752,"2047/15625"]]],["57/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[22,23,23,23,"79/450"],[45,46,45,45,"1/8"],[90,91,91,91,"1081/7200"],[181,182,181,181,"3961/28800"],[754,755,755,755,"2801/20000"]]],["23/40",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[22,23,23,23,"79/450"],[45,46,45,45,"1/8"],[90,91,91,91,"1081/7200"],[181,182,182,182,"1081/7200"],[758,759,758,758,"18641/125000"]]],["29/50",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[22,23,23,23,"79/450"],[45,46,46,46,"79/450"],[91,92,91,91,"1081/7200"],[182,183,183,183,"521/3200"],[761,762,762,762,"20161/125000"]]],["117/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[22,23,23,23,"79/450"],[45,46,46,46,"79/450"],[91,92,92,92,"79/450"],[183,184,184,184,"79/450"],[764,765,765,765,"3409/20000"]]],["59/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,18,18,"1/8"],[23,24,23,23,"79/450"],[46,47,46,46,"79/450"],[92,93,92,92,"79/450"],[184,185,184,184,"79/450"],[768,769,768,768,"2807/15625"]]],["119/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,23,23,"79/450"],[46,47,46,46,"79/450"],[92,93,93,93,"161/800"],[185,186,185,185,"217/1152"],[771,772,771,771,"94441/500000"]]],["3/5",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,23,23,"79/450"],[46,47,46,46,"79/450"],[92,93,93,93,"161/800"],[185,186,186,186,"161/800"],[774,775,775,775,"161/800"]]],["121/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,23,23,"79/450"],[46,47,47,47,"409/1800"],[93,94,93,93,"161/800"],[186,187,187,187,"6169/28800"],[777,778,778,778,"26321/125000"]]],["61/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,23,23,"79/450"],[46,47,47,47,"409/1800"],[93,94,94,94,"409/1800"],[187,188,187,187,"6169/28800"],[781,782,781,781,"109961/500000"]]],["123/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,24,24,"7/25"],[47,48,47,47,"409/1800"],[94,95,94,94,"409/1800"],[188,189,188,188,"409/1800"],[784,785,784,784,"3583/15625"]]],["31/50",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,24,24,"7/25"],[47,48,47,47,"409/1800"],[94,95,94,94,"409/1800"],[188,189,189,189,"769/3200"],[787,788,787,787,"119369/500000"]]],["5/8",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,9,9,"1/8"],[18,19,19,19,"73/288"],[23,24,24,24,"7/25"],[47,48,47,47,"409/1800"],[94,95,95,95,"73/288"],[189,190,190,190,"73/288"],[790,791,791,791,"125681/500000"]]],["63/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[23,24,24,24,"7/25"],[47,48,48,48,"7/25"],[95,96,95,95,"73/288"],[190,191,190,190,"73/288"],[793,794,794,794,"32609/125000"]]],["127/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[23,24,24,24,"7/25"],[47,48,48,48,"7/25"],[95,96,96,96,"7/25"],[191,192,191,191,"7681/28800"],[796,797,797,797,"135209/500000"]]],["16/25",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[24,24,24,24,"7/25"],[48,48,48,48,"7/25"],[96,96,96,96,"7/25"],[192,192,192,192,"7/25"],[800,800,800,800,"7/25"]]],["129/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[24,25,24,24,"7/25"],[48,49,48,48,"7/25"],[96,97,96,96,"7/25"],[192,193,193,193,"8449/28800"],[803,804,803,803,"144809/500000"]]],["13/20",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[24,25,24,24,"7/25"],[48,49,48,48,"7/25"],[96,97,97,97,"2209/7200"],[193,194,193,193,"8449/28800"],[806,807,806,806,"37409/125000"]]],["131/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[24,25,24,24,"7/25"],[48,49,49,49,"601/1800"],[97,98,97,97,"2209/7200"],[194,195,194,194,"2209/7200"],[809,810,809,809,"154481/500000"]]],["33/50",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,6,6,"1/8"],[9,10,10,10,"7/18"],[19,20,19,19,"73/288"],[24,25,24,24,"7/25"],[48,49,49,49,"601/1800"],[97,98,97,97,"2209/7200"],[194,195,195,195,"41/128"],[812,813,812,812,"9959/31250"]]],["133/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,24,24,"7/25"],[48,49,49,49,"601/1800"],[97,98,98,98,"601/1800"],[195,196,196,196,"601/1800"],[815,816,815,815,"6569/20000"]]],["67/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,25,25,"7/18"],[49,50,49,49,"601/1800"],[98,99,98,98,"601/1800"],[196,197,196,196,"601/1800"],[818,819,819,819,"170761/500000"]]],["27/40",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,25,25,"7/18"],[49,50,49,49,"601/1800"],[98,99,99,99,"289/800"],[197,198,197,197,"10009/28800"],[821,822,822,822,"43921/125000"]]],["17/25",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,25,25,"7/18"],[49,50,49,49,"601/1800"],[98,99,99,99,"289/800"],[197,198,198,198,"289/800"],[824,825,825,825,"289/800"]]],["137/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,25,25,"7/18"],[49,50,50,50,"7/18"],[99,100,99,99,"289/800"],[198,199,199,199,"10801/28800"],[827,828,828,828,"11599/31250"]]],["69/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[9,10,10,10,"7/18"],[19,20,20,20,"7/18"],[24,25,25,25,"7/18"],[49,50,50,50,"7/18"],[99,100,100,100,"7/18"],[199,200,199,199,"10801/28800"],[830,831,831,831,"190561/500000"]]],["139/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,50,50,"7/18"],[100,101,100,100,"7/18"],[200,201,200,200,"7/18"],[833,834,834,834,"48889/125000"]]],["7/10",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,50,50,"7/18"],[100,101,100,100,"7/18"],[200,201,201,201,"1289/3200"],[836,837,837,837,"200569/500000"]]],["141/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,50,50,"7/18"],[100,101,101,101,"3001/7200"],[201,202,202,202,"3001/7200"],[839,840,840,840,"257/625"]]],["71/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,51,51,"89/200"],[101,102,101,101,"3001/7200"],[202,203,202,202,"3001/7200"],[842,843,843,843,"210649/500000"]]],["143/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,51,51,"89/200"],[101,102,101,101,"3001/7200"],[202,203,203,203,"12409/28800"],[845,846,846,846,"53929/125000"]]],["18/25",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,25,25,"7/18"],[50,51,51,51,"89/200"],[101,102,102,102,"89/200"],[203,204,204,204,"89/200"],[848,849,849,849,"220801/500000"]]],["29/40",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,20,20,"7/18"],[25,26,26,25,"7/18"],[51,52,51,51,"89/200"],[102,103,102,102,"89/200"],[204,205,204,204,"89/200"],[851,852,851,851,"224201/500000"]]],["73/100",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,21,20,"7/18"],[25,26,26,25,"7/18"],[51,52,51,51,"89/200"],[102,103,103,103,"3409/7200"],[205,206,205,205,"529/1152"],[854,855,854,854,"57329/125000"]]],["147/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,21,20,"7/18"],[25,26,26,25,"7/18"],[51,52,51,51,"89/200"],[102,103,103,103,"3409/7200"],[205,206,206,206,"3409/7200"],[857,858,857,857,"234449/500000"]]],["37/50",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,21,20,"7/18"],[25,26,26,25,"7/18"],[51,52,52,51,"89/200"],[103,104,103,103,"3409/7200"],[206,207,206,206,"3409/7200"],[860,861,860,860,"599/1250"]]],["149/200",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,21,20,"7/18"],[25,26,26,25,"7/18"],[51,52,52,51,"89/200"],[103,104,104,103,"3409/7200"],[207,208,207,207,"1561/3200"],[863,864,863,863,"244769/500000"]]],["3/4",[[1,2,2,1,"-1/2"],[3,4,3,3,"1/8"],[6,7,7,6,"1/8"],[10,11,10,10,"7/18"],[20,21,21,20,"7/18"],[25,26,26,25,"7/18"],[51,52,52,51,"89/200"],[103,104,104,103,"3409/7200"],[207,208,208,207,"1561/3200"],[866,867,866,866,"62489/125000"]]]],"start":[["0","0","-981/100"],[[["-4/5","-14/25","2/5"],["0","-14/25","0"],"61/1000"],[["-24/25","-7/25","32/25"],["0","-7/25","0"],"61/1000"],[["0","0","2"],["0","0","0"],"61/1000"],[["4/5","7/25","8/5"],["0","7/25","0"],"61/1000"],[["24/25","14/25","18/25"],["0","14/25","0"],"61/1000"]]],"rates":[2,4,8,12,24,30,60,120,240,1000],"guides":[["-9/10","-72/97","32/97",[["400/981","485/981",true],["200/81","485/162",true],["400/371","485/371",true]]],["-899/1000","-719200/968201","320000/968201",[["400/981","968201/1962000",true],["200/81","968201/324000",true],["400/371","968201/742000",true]]],["-449/500","-179600/241601","80000/241601",[["400/981","241601/490500",true],["200/81","241601/81000",true],["400/371","241601/185500",true]]],["-897/1000","-717600/964609","320000/964609",[["400/981","964609/1962000",true],["200/81","964609/324000",true],["400/371","964609/742000",true]]],["-112/125","-2800/3761","1250/3761",[["400/981","60176/122625",true],["200/81","30088/10125",true],["400/371","60176/46375",true]]],["-179/200","-28640/38441","12800/38441",[["400/981","38441/78480",true],["200/81","38441/12960",true],["400/371","38441/29680",true]]],["-447/500","-178800/239809","80000/239809",[["400/981","239809/490500",true],["200/81","239809/81000",true],["400/371","239809/185500",true]]],["-893/1000","-714400/957449","320000/957449",[["400/981","957449/1962000",true],["200/81","957449/324000",true],["400/371","957449/742000",true]]],["-223/250","-44600/59729","20000/59729",[["400/981","59729/122625",true],["200/81","59729/20250",true],["400/371","59729/46375",true]]],["-891/1000","-712800/953881","320000/953881",[["400/981","953881/1962000",true],["200/81","953881/324000",true],["400/371","953881/742000",true]]],["-89/100","-7120/9521","3200/9521",[["400/981","9521/19620",true],["200/81","9521/3240",true],["400/371","9521/7420",true]]],["-889/1000","-711200/950321","320000/950321",[["400/981","950321/1962000",true],["200/81","950321/324000",true],["400/371","950321/742000",true]]],["-111/125","-11100/14821","5000/14821",[["400/981","59284/122625",true],["200/81","29642/10125",true],["400/371","59284/46375",true]]],["-887/1000","-709600/946769","320000/946769",[["400/981","946769/1962000",true],["200/81","946769/324000",true],["400/371","946769/742000",true]]],["-443/500","-177200/236249","80000/236249",[["400/981","236249/490500",true],["200/81","236249/81000",true],["400/371","236249/185500",true]]],["-177/200","-28320/37729","12800/37729",[["400/981","37729/78480",true],["200/81","37729/12960",true],["400/371","37729/29680",true]]],["-221/250","-44200/58841","20000/58841",[["400/981","58841/122625",true],["200/81","58841/20250",true],["400/371","58841/46375",true]]],["-883/1000","-706400/939689","320000/939689",[["400/981","8621/18000",true],["200/81","939689/324000",true],["400/371","939689/742000",true]]],["-441/500","-176400/234481","80000/234481",[["400/981","234481/490500",true],["200/81","234481/81000",true],["400/371","234481/185500",true]]],["-881/1000","-704800/936161","320000/936161",[["400/981","936161/1962000",true],["200/81","936161/324000",true],["400/371","936161/742000",true]]],["-22/25","-55/73","25/73",[["400/981","2336/4905",true],["200/81","1168/405",true],["400/371","2336/1855",true]]],["-879/1000","-703200/932641","320000/932641",[["400/981","932641/1962000",true],["200/81","932641/324000",true],["400/371","17597/14000",true]]],["-439/500","-175600/232721","80000/232721",[["400/981","232721/490500",true],["200/81","232721/81000",true],["400/371","232721/185500",true]]],["-877/1000","-701600/929129","320000/929129",[["400/981","929129/1962000",true],["200/81","929129/324000",true],["400/371","929129/742000",true]]],["-219/250","-43800/57961","20000/57961",[["400/981","57961/122625",true],["200/81","57961/20250",true],["400/371","57961/46375",true]]],["-7/8","-1120/1481","512/1481",[["400/981","7405/15696",true],["200/81","7405/2592",true],["400/371","7405/5936",true]]],["-437/500","-174800/230969","80000/230969",[["400/981","230969/490500",true],["200/81","230969/81000",true],["400/371","230969/185500",true]]],["-873/1000","-698400/922129","320000/922129",[["400/981","922129/1962000",true],["200/81","922129/324000",true],["400/371","922129/742000",true]]],["-109/125","-10900/14381","5000/14381",[["400/981","57524/122625",true],["200/81","28762/10125",true],["400/371","57524/46375",true]]],["-871/1000","-696800/918641","320000/918641",[["400/981","918641/1962000",true],["200/81","918641/324000",true],["400/371","918641/742000",true]]],["-87/100","-6960/9169","3200/9169",[["400/981","9169/19620",true],["200/81","9169/3240",true],["400/371","173/140",true]]],["-869/1000","-695200/915161","320000/915161",[["400/981","915161/1962000",true],["200/81","915161/324000",true],["400/371","915161/742000",true]]],["-217/250","-43400/57089","20000/57089",[["400/981","57089/122625",true],["200/81","57089/20250",true],["400/371","57089/46375",true]]],["-867/1000","-693600/911689","320000/911689",[["400/981","911689/1962000",true],["200/81","911689/324000",true],["400/371","911689/742000",true]]],["-433/500","-173200/227489","80000/227489",[["400/981","227489/490500",true],["200/81","227489/81000",true],["400/371","227489/185500",true]]],["-173/200","-27680/36329","12800/36329",[["400/981","36329/78480",true],["200/81","36329/12960",true],["400/371","36329/29680",true]]],["-108/125","-2700/3541","1250/3541",[["400/981","56656/122625",true],["200/81","28328/10125",true],["400/371","56656/46375",true]]],["-863/1000","-690400/904769","320000/904769",[["400/981","904769/1962000",true],["200/81","904769/324000",true],["400/371","904769/742000",true]]],["-431/500","-172400/225761","80000/225761",[["400/981","225761/490500",true],["200/81","225761/81000",true],["400/371","225761/185500",true]]],["-861/1000","-688800/901321","320000/901321",[["400/981","8269/18000",true],["200/81","901321/324000",true],["400/371","901321/742000",true]]],["-43/50","-1720/2249","800/2249",[["400/981","2249/4905",true],["200/81","2249/810",true],["400/371","2249/1855",true]]],["-859/1000","-687200/897881","320000/897881",[["400/981","897881/1962000",true],["200/81","897881/324000",true],["400/371","897881/742000",true]]],["-429/500","-171600/224041","80000/224041",[["400/981","224041/490500",true],["200/81","224041/81000",true],["400/371","224041/185500",true]]],["-857/1000","-685600/894449","320000/894449",[["400/981","894449/1962000",true],["200/81","894449/324000",true],["400/371","894449/742000",true]]],["-107/125","-10700/13949","5000/13949",[["400/981","55796/122625",true],["200/81","27898/10125",true],["400/371","55796/46375",true]]],["-171/200","-27360/35641","12800/35641",[["400/981","35641/78480",true],["200/81","35641/12960",true],["400/371","35641/29680",true]]],["-427/500","-170800/222329","80000/222329",[["400/981","222329/490500",true],["200/81","222329/81000",true],["400/371","222329/185500",true]]],["-853/1000","-682400/887609","320000/887609",[["400/981","887609/1962000",true],["200/81","887609/324000",true],["400/371","887609/742000",true]]],["-213/250","-42600/55369","20000/55369",[["400/981","55369/122625",true],["200/81","55369/20250",true],["400/371","55369/46375",true]]],["-851/1000","-680800/884201","320000/884201",[["400/981","884201/1962000",true],["200/81","884201/324000",true],["400/371","884201/742000",true]]],["-17/20","-272/353","128/353",[["400/981","1765/3924",true],["200/81","1765/648",true],["400/371","1765/1484",true]]],["-849/1000","-679200/880801","320000/880801",[["400/981","880801/1962000",true],["200/81","880801/324000",true],["400/371","880801/742000",true]]],["-106/125","-1325/1717","625/1717",[["400/981","54944/122625",true],["200/81","27472/10125",true],["400/371","54944/46375",true]]],["-847/1000","-677600/877409","320000/877409",[["400/981","877409/1962000",true],["200/81","877409/324000",true],["400/371","877409/742000",true]]],["-423/500","-169200/218929","80000/218929",[["400/981","218929/490500",true],["200/81","218929/81000",true],["400/371","218929/185500",true]]],["-169/200","-27040/34961","12800/34961",[["400/981","34961/78480",true],["200/81","34961/12960",true],["400/371","34961/29680",true]]],["-211/250","-42200/54521","20000/54521",[["400/981","54521/122625",true],["200/81","54521/20250",true],["400/371","54521/46375",true]]],["-843/1000","-674400/870649","320000/870649",[["400/981","870649/1962000",true],["200/81","870649/324000",true],["400/371","870649/742000",true]]],["-421/500","-168400/217241","80000/217241",[["400/981","217241/490500",true],["200/81","217241/81000",true],["400/371","217241/185500",true]]],["-841/1000","-672800/867281","320000/867281",[["400/981","867281/1962000",true],["200/81","867281/324000",true],["400/371","867281/742000",true]]],["-21/25","-420/541","200/541",[["400/981","2164/4905",true],["200/81","1082/405",true],["400/371","2164/1855",true]]],["-839/1000","-671200/863921","320000/863921",[["400/981","863921/1962000",true],["200/81","863921/324000",true],["400/371","863921/742000",true]]],["-419/500","-167600/215561","80000/215561",[["400/981","215561/490500",true],["200/81","215561/81000",true],["400/371","215561/185500",true]]],["-837/1000","-669600/860569","320000/860569",[["400/981","860569/1962000",true],["200/81","860569/324000",true],["400/371","860569/742000",true]]],["-209/250","-41800/53681","20000/53681",[["400/981","53681/122625",true],["200/81","53681/20250",true],["400/371","53681/46375",true]]],["-167/200","-26720/34289","12800/34289",[["400/981","34289/78480",true],["200/81","34289/12960",true],["400/371","34289/29680",true]]],["-417/500","-166800/213889","80000/213889",[["400/981","213889/490500",true],["200/81","213889/81000",true],["400/371","213889/185500",true]]],["-833/1000","-666400/853889","320000/853889",[["400/981","853889/1962000",true],["200/81","853889/324000",true],["400/371","853889/742000",true]]],["-104/125","-2600/3329","1250/3329",[["400/981","53264/122625",true],["200/81","26632/10125",true],["400/371","53264/46375",true]]],["-831/1000","-664800/850561","320000/850561",[["400/981","850561/1962000",true],["200/81","850561/324000",true],["400/371","850561/742000",true]]],["-83/100","-6640/8489","3200/8489",[["400/981","8489/19620",true],["200/81","8489/3240",true],["400/371","8489/7420",true]]],["-829/1000","-663200/847241","320000/847241",[["400/981","847241/1962000",true],["200/81","847241/324000",true],["400/371","847241/742000",true]]],["-207/250","-41400/52849","20000/52849",[["400/981","52849/122625",true],["200/81","52849/20250",true],["400/371","52849/46375",true]]],["-827/1000","-661600/843929","320000/843929",[["400/981","843929/1962000",true],["200/81","843929/324000",true],["400/371","843929/742000",true]]],["-413/500","-165200/210569","80000/210569",[["400/981","210569/490500",true],["200/81","210569/81000",true],["400/371","3973/3500",true]]],["-33/40","-1056/1345","512/1345",[["400/981","6725/15696",true],["200/81","6725/2592",true],["400/371","6725/5936",true]]],["-103/125","-10300/13109","5000/13109",[["400/981","52436/122625",true],["200/81","26218/10125",true],["400/371","52436/46375",true]]],["-823/1000","-658400/837329","320000/837329",[["400/981","837329/1962000",true],["200/81","837329/324000",true],["400/371","837329/742000",true]]],["-411/500","-164400/208921","80000/208921",[["400/981","208921/490500",true],["200/81","208921/81000",true],["400/371","208921/185500",true]]],["-821/1000","-656800/834041","320000/834041",[["400/981","834041/1962000",true],["200/81","834041/324000",true],["400/371","834041/742000",true]]],["-41/50","-1640/2081","800/2081",[["400/981","2081/4905",true],["200/81","2081/810",true],["400/371","2081/1855",true]]],["-819/1000","-655200/830761","320000/830761",[["400/981","830761/1962000",true],["200/81","830761/324000",true],["400/371","830761/742000",true]]],["-409/500","-163600/207281","80000/207281",[["400/981","207281/490500",true],["200/81","207281/81000",true],["400/371","207281/185500",true]]],["-817/1000","-653600/827489","320000/827489",[["400/981","827489/1962000",true],["200/81","827489/324000",true],["400/371","15613/14000",true]]],["-102/125","-1275/1613","625/1613",[["400/981","51616/122625",true],["200/81","25808/10125",true],["400/371","51616/46375",true]]],["-163/200","-26080/32969","12800/32969",[["400/981","32969/78480",true],["200/81","32969/12960",true],["400/371","32969/29680",true]]],["-407/500","-162800/205649","80000/205649",[["400/981","205649/490500",true],["200/81","205649/81000",true],["400/371","205649/185500",true]]],["-813/1000","-650400/820969","320000/820969",[["400/981","820969/1962000",true],["200/81","820969/324000",true],["400/371","820969/742000",true]]],["-203/250","-40600/51209","20000/51209",[["400/981","51209/122625",true],["200/81","51209/20250",true],["400/371","51209/46375",true]]],["-811/1000","-648800/817721","320000/817721",[["400/981","817721/1962000",true],["200/81","817721/324000",true],["400/371","817721/742000",true]]],["-81/100","-6480/8161","3200/8161",[["400/981","8161/19620",true],["200/81","8161/3240",true],["400/371","8161/7420",true]]],["-809/1000","-647200/814481","320000/814481",[["400/981","814481/1962000",true],["200/81","814481/324000",true],["400/371","814481/742000",true]]],["-101/125","-10100/12701","5000/12701",[["400/981","50804/122625",true],["200/81","25402/10125",true],["400/371","50804/46375",true]]],["-807/1000","-645600/811249","320000/811249",[["400/981","811249/1962000",true],["200/81","811249/324000",true],["400/371","811249/742000",true]]],["-403/500","-161200/202409","80000/202409",[["400/981","202409/490500",true],["200/81","202409/81000",true],["400/371","202409/185500",true]]],["-161/200","-25760/32321","12800/32321",[["400/981","32321/78480",true],["200/81","32321/12960",true],["400/371","32321/29680",true]]],["-201/250","-40200/50401","20000/50401",[["400/981","50401/122625",true],["200/81","50401/20250",true],["400/371","50401/46375",true]]],["-803/1000","-642400/804809","320000/804809",[["400/981","804809/1962000",true],["200/81","804809/324000",true],["400/371","804809/742000",true]]],["-401/500","-160400/200801","80000/200801",[["400/981","200801/490500",true],["200/81","200801/81000",true],["400/371","200801/185500",true]]],["-801/1000","-640800/801601","320000/801601",[["400/981","801601/1962000",true],["200/81","801601/324000",true],["400/371","801601/742000",true]]],["-4/5","-4/5","2/5",[["400/981","400/981",true],["200/81","200/81",true],["400/371","400/371",true]]],["-799/1000","-639200/798401","320000/798401",[["400/981","798401/1962000",true],["200/81","798401/324000",true],["400/371","798401/742000",true]]],["-399/500","-159600/199201","80000/199201",[["400/981","199201/490500",true],["200/81","199201/81000",true],["400/371","199201/185500",true]]],["-797/1000","-637600/795209","320000/795209",[["400/981","795209/1962000",true],["200/81","795209/324000",true],["400/371","795209/742000",true]]],["-199/250","-39800/49601","20000/49601",[["400/981","49601/122625",true],["200/81","49601/20250",true],["400/371","49601/46375",true]]],["-159/200","-25440/31681","12800/31681",[["400/981","31681/78480",true],["200/81","31681/12960",true],["400/371","31681/29680",true]]],["-397/500","-158800/197609","80000/197609",[["400/981","197609/490500",true],["200/81","197609/81000",true],["400/371","197609/185500",true]]],["-793/1000","-634400/788849","320000/788849",[["400/981","788849/1962000",true],["200/81","788849/324000",true],["400/371","788849/742000",true]]],["-99/125","-9900/12301","5000/12301",[["400/981","49204/122625",true],["200/81","24602/10125",true],["400/371","49204/46375",true]]],["-791/1000","-632800/785681","320000/785681",[["400/981","785681/1962000",true],["200/81","785681/324000",true],["400/371","785681/742000",true]]],["-79/100","-6320/7841","3200/7841",[["400/981","7841/19620",true],["200/81","7841/3240",true],["400/371","7841/7420",true]]],["-789/1000","-631200/782521","320000/782521",[["400/981","782521/1962000",true],["200/81","782521/324000",true],["400/371","782521/742000",true]]],["-197/250","-39400/48809","20000/48809",[["400/981","48809/122625",true],["200/81","48809/20250",true],["400/371","48809/46375",true]]],["-787/1000","-629600/779369","320000/779369",[["400/981","779369/1962000",true],["200/81","779369/324000",true],["400/371","779369/742000",true]]],["-393/500","-157200/194449","80000/194449",[["400/981","194449/490500",true],["200/81","194449/81000",true],["400/371","194449/185500",true]]],["-157/200","-25120/31049","12800/31049",[["400/981","31049/78480",true],["200/81","31049/12960",true],["400/371","31049/29680",true]]],["-98/125","-1225/1513","625/1513",[["400/981","48416/122625",true],["200/81","24208/10125",true],["400/371","48416/46375",true]]],["-783/1000","-626400/773089","320000/773089",[["400/981","773089/1962000",true],["200/81","773089/324000",true],["400/371","773089/742000",true]]],["-391/500","-156400/192881","80000/192881",[["400/981","192881/490500",true],["200/81","192881/81000",true],["400/371","192881/185500",true]]],["-781/1000","-624800/769961","320000/769961",[["400/981","769961/1962000",true],["200/81","769961/324000",true],["400/371","769961/742000",true]]],["-39/50","-1560/1921","800/1921",[["400/981","1921/4905",true],["200/81","1921/810",true],["400/371","1921/1855",true]]],["-779/1000","-623200/766841","320000/766841",[["400/981","766841/1962000",true],["200/81","766841/324000",true],["400/371","766841/742000",true]]],["-389/500","-155600/191321","80000/191321",[["400/981","191321/490500",true],["200/81","191321/81000",true],["400/371","191321/185500",true]]],["-777/1000","-621600/763729","320000/763729",[["400/981","763729/1962000",true],["200/81","763729/324000",true],["400/371","763729/742000",true]]],["-97/125","-9700/11909","5000/11909",[["400/981","47636/122625",true],["200/81","23818/10125",true],["400/371","47636/46375",true]]],["-31/40","-992/1217","512/1217",[["400/981","6085/15696",true],["200/81","6085/2592",true],["400/371","6085/5936",true]]],["-387/500","-154800/189769","80000/189769",[["400/981","1741/4500",true],["200/81","189769/81000",true],["400/371","189769/185500",true]]],["-773/1000","-618400/757529","320000/757529",[["400/981","757529/1962000",true],["200/81","757529/324000",true],["400/371","14293/14000",true]]],["-193/250","-38600/47249","20000/47249",[["400/981","47249/122625",true],["200/81","47249/20250",true],["400/371","47249/46375",true]]],["-771/1000","-616800/754441","320000/754441",[["400/981","754441/1962000",true],["200/81","754441/324000",true],["400/371","754441/742000",true]]],["-77/100","-6160/7529","3200/7529",[["400/981","7529/19620",true],["200/81","7529/3240",true],["400/371","7529/7420",true]]],["-769/1000","-615200/751361","320000/751361",[["400/981","751361/1962000",true],["200/81","751361/324000",true],["400/371","751361/742000",true]]],["-96/125","-2400/2929","1250/2929",[["400/981","46864/122625",true],["200/81","23432/10125",true],["400/371","46864/46375",true]]],["-767/1000","-613600/748289","320000/748289",[["400/981","748289/1962000",true],["200/81","748289/324000",true],["400/371","748289/742000",true]]],["-383/500","-153200/186689","80000/186689",[["400/981","186689/490500",true],["200/81","186689/81000",true],["400/371","186689/185500",true]]],["-153/200","-24480/29809","12800/29809",[["400/981","29809/78480",true],["200/81","29809/12960",true],["400/371","29809/29680",true]]],["-191/250","-38200/46481","20000/46481",[["400/981","46481/122625",true],["200/81","46481/20250",true],["400/371","877/875",true]]],["-763/1000","-610400/742169","320000/742169",[["400/981","742169/1962000",true],["200/81","742169/324000",true],["400/371","742169/742000",true]]],["-381/500","-152400/185161","80000/185161",[["400/981","185161/490500",true],["200/81","185161/81000",true],["400/371","185161/185500",true]]],["-761/1000","-608800/739121","320000/739121",[["400/981","739121/1962000",true],["200/81","739121/324000",true],["400/371","739121/742000",true]]],["-19/25","-380/461","200/461",[["400/981","1844/4905",true],["200/81","922/405",true],["400/371","1844/1855",true]]],["-759/1000","-607200/736081","320000/736081",[["400/981","736081/1962000",true],["200/81","736081/324000",true],["400/371","736081/742000",true]]],["-379/500","-151600/183641","80000/183641",[["400/981","183641/490500",true],["200/81","183641/81000",true],["400/371","183641/185500",true]]],["-757/1000","-605600/733049","320000/733049",[["400/981","733049/1962000",true],["200/81","733049/324000",true],["400/371","733049/742000",true]]],["-189/250","-37800/45721","20000/45721",[["400/981","45721/122625",true],["200/81","45721/20250",true],["400/371","45721/46375",true]]],["-151/200","-24160/29201","12800/29201",[["400/981","29201/78480",true],["200/81","29201/12960",true],["400/371","29201/29680",true]]],["-377/500","-150800/182129","80000/182129",[["400/981","182129/490500",true],["200/81","182129/81000",true],["400/371","182129/185500",true]]],["-753/1000","-602400/727009","320000/727009",[["400/981","727009/1962000",true],["200/81","727009/324000",true],["400/371","727009/742000",true]]],["-94/125","-1175/1417","625/1417",[["400/981","416/1125",true],["200/81","22672/10125",true],["400/371","45344/46375",true]]],["-751/1000","-600800/724001","320000/724001",[["400/981","724001/1962000",true],["200/81","724001/324000",true],["400/371","724001/742000",true]]],["-3/4","-240/289","128/289",[["400/981","1445/3924",true],["200/81","1445/648",true],["400/371","1445/1484",true]]],["-749/1000","-599200/721001","320000/721001",[["400/981","721001/1962000",true],["200/81","721001/324000",true],["400/371","721001/742000",true]]],["-187/250","-37400/44969","20000/44969",[["400/981","44969/122625",true],["200/81","44969/20250",true],["400/371","44969/46375",true]]],["-747/1000","-597600/718009","320000/718009",[["400/981","718009/1962000",true],["200/81","718009/324000",true],["400/371","718009/742000",true]]],["-373/500","-149200/179129","80000/179129",[["400/981","179129/490500",true],["200/81","179129/81000",true],["400/371","179129/185500",true]]],["-149/200","-23840/28601","12800/28601",[["400/981","28601/78480",true],["200/81","28601/12960",true],["400/371","28601/29680",true]]],["-93/125","-9300/11149","5000/11149",[["400/981","44596/122625",true],["200/81","22298/10125",true],["400/371","44596/46375",true]]],["-743/1000","-594400/712049","320000/712049",[["400/981","712049/1962000",true],["200/81","712049/324000",true],["400/371","712049/742000",true]]],["-371/500","-148400/177641","80000/177641",[["400/981","177641/490500",true],["200/81","177641/81000",true],["400/371","177641/185500",true]]],["-741/1000","-592800/709081","320000/709081",[["400/981","709081/1962000",true],["200/81","709081/324000",true],["400/371","709081/742000",true]]],["-37/50","-1480/1769","800/1769",[["400/981","1769/4905",true],["200/81","1769/810",true],["400/371","1769/1855",true]]],["-739/1000","-591200/706121","320000/706121",[["400/981","706121/1962000",true],["200/81","706121/324000",true],["400/371","706121/742000",true]]],["-369/500","-147600/176161","80000/176161",[["400/981","176161/490500",true],["200/81","176161/81000",true],["400/371","176161/185500",true]]],["-737/1000","-589600/703169","320000/703169",[["400/981","703169/1962000",true],["200/81","703169/324000",true],["400/371","703169/742000",true]]],["-92/125","-2300/2741","1250/2741",[["400/981","43856/122625",true],["200/81","21928/10125",true],["400/371","43856/46375",true]]],["-147/200","-23520/28009","12800/28009",[["400/981","28009/78480",true],["200/81","28009/12960",true],["400/371","28009/29680",true]]],["-367/500","-146800/174689","80000/174689",[["400/981","174689/490500",true],["200/81","174689/81000",true],["400/371","174689/185500",true]]],["-733/1000","-586400/697289","320000/697289",[["400/981","697289/1962000",true],["200/81","697289/324000",true],["400/371","697289/742000",true]]],["-183/250","-36600/43489","20000/43489",[["400/981","43489/122625",true],["200/81","43489/20250",true],["400/371","43489/46375",true]]],["-731/1000","-584800/694361","320000/694361",[["400/981","694361/1962000",true],["200/81","694361/324000",true],["400/371","694361/742000",true]]],["-73/100","-5840/6929","3200/6929",[["400/981","6929/19620",true],["200/81","6929/3240",true],["400/371","6929/7420",true]]],["-729/1000","-583200/691441","320000/691441",[["400/981","691441/1962000",true],["200/81","691441/324000",true],["400/371","691441/742000",true]]],["-91/125","-9100/10781","5000/10781",[["400/981","43124/122625",true],["200/81","21562/10125",true],["400/371","43124/46375",true]]],["-727/1000","-581600/688529","320000/688529",[["400/981","688529/1962000",true],["200/81","688529/324000",true],["400/371","688529/742000",true]]],["-363/500","-145200/171769","80000/171769",[["400/981","171769/490500",true],["200/81","171769/81000",true],["400/371","171769/185500",true]]],["-29/40","-928/1097","512/1097",[["400/981","5485/15696",true],["200/81","5485/2592",true],["400/371","5485/5936",true]]],["-181/250","-36200/42761","20000/42761",[["400/981","42761/122625",true],["200/81","42761/20250",true],["400/371","42761/46375",true]]],["-723/1000","-578400/682729","320000/682729",[["400/981","682729/1962000",true],["200/81","682729/324000",true],["400/371","682729/742000",true]]],["-361/500","-144400/170321","80000/170321",[["400/981","170321/490500",true],["200/81","170321/81000",true],["400/371","170321/185500",true]]],["-721/1000","-576800/679841","320000/679841",[["400/981","679841/1962000",true],["200/81","679841/324000",true],["400/371","679841/742000",true]]],["-18/25","-45/53","25/53",[["400/981","1696/4905",true],["200/81","848/405",true],["400/371","32/35",true]]],["-719/1000","-575200/676961","320000/676961",[["400/981","676961/1962000",true],["200/81","676961/324000",true],["400/371","676961/742000",true]]],["-359/500","-143600/168881","80000/168881",[["400/981","168881/490500",true],["200/81","168881/81000",true],["400/371","168881/185500",true]]],["-717/1000","-573600/674089","320000/674089",[["400/981","674089/1962000",true],["200/81","674089/324000",true],["400/371","674089/742000",true]]],["-179/250","-35800/42041","20000/42041",[["400/981","42041/122625",true],["200/81","42041/20250",true],["400/371","42041/46375",true]]],["-143/200","-22880/26849","12800/26849",[["400/981","26849/78480",true],["200/81","26849/12960",true],["400/371","26849/29680",true]]],["-357/500","-142800/167449","80000/167449",[["400/981","167449/490500",true],["200/81","167449/81000",true],["400/371","167449/185500",true]]],["-713/1000","-570400/668369","320000/668369",[["400/981","668369/1962000",true],["200/81","668369/324000",true],["400/371","668369/742000",true]]],["-89/125","-8900/10421","5000/10421",[["400/981","41684/122625",true],["200/81","20842/10125",true],["400/371","41684/46375",true]]],["-711/1000","-568800/665521","320000/665521",[["400/981","665521/1962000",true],["200/81","665521/324000",true],["400/371","12557/14000",true]]],["-71/100","-5680/6641","3200/6641",[["400/981","6641/19620",true],["200/81","6641/3240",true],["400/371","6641/7420",true]]],["-709/1000","-567200/662681","320000/662681",[["400/981","662681/1962000",true],["200/81","662681/324000",true],["400/371","662681/742000",true]]],["-177/250","-35400/41329","20000/41329",[["400/981","41329/122625",true],["200/81","41329/20250",true],["400/371","41329/46375",true]]],["-707/1000","-565600/659849","320000/659849",[["400/981","659849/1962000",true],["200/81","659849/324000",true],["400/371","659849/742000",true]]],["-353/500","-141200/164609","80000/164609",[["400/981","164609/490500",true],["200/81","164609/81000",true],["400/371","164609/185500",true]]],["-141/200","-22560/26281","12800/26281",[["400/981","26281/78480",true],["200/81","26281/12960",true],["400/371","26281/29680",true]]],["-88/125","-2200/2561","1250/2561",[["400/981","40976/122625",true],["200/81","20488/10125",true],["400/371","40976/46375",true]]],["-703/1000","-562400/654209","320000/654209",[["400/981","654209/1962000",true],["200/81","654209/324000",true],["400/371","654209/742000",true]]],["-351/500","-140400/163201","80000/163201",[["400/981","163201/490500",true],["200/81","163201/81000",true],["400/371","163201/185500",true]]],["-701/1000","-560800/651401","320000/651401",[["400/981","651401/1962000",true],["200/81","651401/324000",true],["400/371","651401/742000",true]]],["-7/10","-56/65","32/65",[["400/981","325/981",true],["200/81","325/162",true],["400/371","325/371",true]]]],"graze":{"upper":"388736063997/549755813888","status":"bracket","lower":"777472127993/1099511627776"},"field":["981/100","81/50","371/100"],"engine":"ProofMotion 0.1.0"};
+/* Deterministic model and clock. Positive distances are to the right.
+   A squared event time remains an exact fraction until a display needs seconds. */
+function ratio(s) {
+  const [n,d=1]=String(s).split("/");
+  return Number(n)/Number(d);
+}
+const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
+const lerp=(a,b,x)=>a*(1-x)+b*x;
+function circleData(catalog, offset, gravity=0, repair=false) {
+  if (!Number.isInteger(offset) || Math.abs(offset)>100 || ![0,1,2].includes(gravity)) throw RangeError("Unsupported setting");
+  const [sx,rx,rz,events] = catalog.guides[100+offset];
+  const [silverS, blueS, clear] = events[gravity];
+  if (!clear) throw Error("Reference configuration failed its clearance checks");
+  const g=ratio(catalog.field[gravity]);
+  const silver=Math.sqrt(ratio(silverS)), edited=Math.sqrt(ratio(blueS));
+  const blue=repair?silver:edited;
+  const starts=catalog.start[1].map(([pos])=>pos.map(ratio));
+  const stops=catalog.start[1].map(([,p])=>p.map(ratio));
+  starts[0]=[ratio(repair?rx:sx),starts[0][1],repair?ratio(rz):0.4];
+  const E=starts.map((_,i)=>ratio(!i&&!repair?blueS:silverS));
+  return {kind:"circle",offset,gravity,g,repair,starts,stops,E,silverS,blueS:repair?silverS:blueS,share:repair||blueS===silverS,
+          original:[ratio(sx),starts[0][1],.4], solved:[ratio(rx),starts[0][1],ratio(rz)],
+          correction:Math.hypot(ratio(rx)-ratio(sx),ratio(rz)-0.4),
+          radius:ratio(catalog.start[1][0][2]),silver,blue,delta:blue-silver,
+          first:Math.min(blue,silver),last:Math.max(blue,silver),duration:Math.max(blue,silver)};
+}
+function sampleGuides(data,t) {
+  const s=Math.max(0,t)**2;
+  const points=data.starts.map((p,i)=>{
+    const k=t>=(i?data.silver:data.blue)?1:clamp(s/data.E[i]);
+    return p.map((v,j)=>lerp(v,data.stops[i][j],k));
+  });
+  return {points, gold:t>=data.silver?0:Math.max(0,(data.E[1]-s)*data.g/4),
+    blue:t>=data.blue?0:Math.max(0,(data.E[0]-s)*data.g/4),
+    stopped: (t>=data.blue?1:0)+(t>=data.silver?4:0)};
+}
+function normalized(n,d) {
+  let a=Math.abs(n), b=d;
+  while (b) {const q=a%b; a=b; b=q;}
+  return d===a?String(n/a):String(n/a)+"/"+String(d/a);
+}
+/* The second experiment always lasts one second. A snap stores the exact
+   time j/f, so changing the camera rate never moves the lower sphere. */
+function contactData(catalog,offset,fps,snap=null) {
+  const rateIndex=catalog.rates.indexOf(fps);
+  if(rateIndex<0 || !Number.isInteger(offset)|| Math.abs(offset)>50) throw RangeError("Unsupported camera");
+  const [s,obs]=catalog.targets[offset+50];
+  let [before,after,nearest,proposed,proposedX]=obs[rateIndex];
+  let x=offset/100, time=Math.sqrt(ratio(s)), exactS=s;
+  if(snap) {
+    const [j,f]=snap;
+    if(!catalog.rates.includes(f)||!Number.isInteger(j)||2*j<f||4*j*j>3*f*f) throw RangeError("Target out of reach");
+    x=(2*j*j-f*f)/(f*f);
+    time=j/f; exactS=normalized(j*j,f*f);
+    before=Math.floor(j*fps/f); after=Math.ceil(j*fps/f); nearest=Math.floor((2*j*fps+f)/(2*f));
+    proposed=clamp(nearest,Math.ceil(fps/2),Math.floor(fps*Math.sqrt(.75)));
+    proposedX=normalized(2*proposed**2-fps**2,fps**2);
+  }
+  const caught=before===after;
+  if(caught)time=before/fps;
+  return {kind:"collision",offset,fps,snap,x,time,exactS,before,after,nearest,proposed,proposedX,
+    caught,duration:1,delta:caught?0:nearest/fps-time};
+}
+function frameAt(data,t) {
+  return clamp(Math.floor(t*data.fps+1e-9),0,data.fps);
+}
+function reframe(previous,next,shown,frameMode) {
+  if(!frameMode)return shown;
+  if(shown===previous.nearest/previous.fps)return next.nearest/next.fps;
+  return Math.round(shown*next.fps)/next.fps;
+}
+function stepCamera(data,t,dir) {
+  const k=t*data.fps, j=dir<0?Math.ceil(k-1e-9)-1:Math.floor(k+1e-9)+1;
+  return clamp(j,0,data.fps)/data.fps;
+}
+function sampleContact(data,t) {
+  const atTouch=t===data.time;
+  // d - 1 = dx²/(sqrt(1 + dx²) + 1) avoids cancellation for fast cameras.
+  const dx=atTouch?0:2*t*t-1-data.x;
+  return {x:atTouch?data.x:2*t*t-1, dx,gap:dx*dx/(Math.hypot(1,dx)+1),atTouch};
+}
+function arcDrop(r,x) {
+  return x*x/(r+Math.sqrt(Math.max(0,r*r-x*x)));
+}
+function lensScale(pixelsPerMeter,lensRadius,gap) {
+  if(!gap)return 6;
+  const need=lensRadius*.29/(gap*pixelsPerMeter);
+  const base=10**Math.floor(Math.log10(need));
+  // Floor to a simple 1, 2, 5 series, so both surfaces fit inside the lens.
+  return Math.max(1,base*(need/base>=5?5:need/base>=2?2:1));
+}
+function clockAdvance(t,ms,speed,duration) {
+  return Math.min(duration,t+ms*.001*speed);
+}
+// Slow continuous playback holds the exact instant once. The camera never
+// inserts this extra sample, and 1× playback keeps an uninterrupted clock.
+function advancePlayback(data,state,ms,ts) {
+  if(state.freeze>ts)return {t:state.t,freeze:state.freeze};
+  if(state.freeze)ms=Math.max(0,ts-state.freeze);
+  const t=clockAdvance(state.t,ms,state.speed,data.duration);
+  if(data.kind==="collision"&&!state.frameMode&&state.speed<1&&state.t<data.time&&t>=data.time) {
+    return {t:data.time,freeze:ts+1250};
+  }
+  return {t,freeze:0};
+}
+function releaseDefault() {
+  return {
+    experiment:0, offset:-50,gravity:0,repaired:false,
+    target:0,rate:4,snap:null,frameMode:false,angled:false,
+    t:0,speed:.2,playing:false,muted:true,freeze:0
+  };
+}
+function solve(c,s) {
+  return s.experiment===0?circleData(c,s.offset,s.gravity,s.repaired):
+    contactData(c,s.target,s.rate,s.snap);
+}
+function chosenFrame(data,time) {
+   const j=Math.round(time*data.fps);
+   return j>=Math.ceil(data.fps/2) && 4*j*j<=3*data.fps**2 && Math.abs(j/data.fps-time)<1e-10 ? j:data.proposed;
+}
+function placeOnFrame(j,f) { return (2*j*j-f*f)/(f*f); }
+
+// A gentle magnetic detent is reserved for pointer drags on the glass.
+// The ordinary setting slider always samples the requested centimetre.
+function captureNear(cm,rate,pixelsPerMeter) {
+  if(rate>60)return null;
+  const x=clamp(cm,-50,50)/100;
+  const k=Math.round(rate*Math.sqrt((x+1)*.5));
+  if(2*k<rate||4*k*k>3*rate*rate)return null;
+  const target=placeOnFrame(k,rate);
+  const tolerance=Math.min(.028,4/Math.max(pixelsPerMeter,1),.6/rate,Math.abs(target)*.34);
+  return Math.abs(target-x)<=tolerance?[k,rate]:null;
+}
+
+function exactRequest(catalog,state){
+  if(state.experiment) {
+    return {op:"isolate",a:{position:[-1,1,0],velocity:[0,0,0]},
+      b:{position:[state.snap?normalized(2*state.snap[0]**2-state.snap[1]**2,state.snap[1]**2):normalized(state.target,100),0,0],velocity:[0,0,0]},
+      field_a:[4,0,0],field_b:[0,0,0],radius_a:"1/2",radius_b:"1/2",duration:1,bits:40};
+  }
+  const guides=catalog.start[1].map(([start,stop,radius])=>({start:start.slice(),stop,radius}));
+  const [sx,rx,rz]=catalog.guides[state.offset+100];
+  guides[0].start[0]=state.repaired?rx:sx;
+  if(state.repaired)guides[0].start[2]=rz;
+  return {op:"guides",scene:{field:[0,0,"-"+catalog.field[state.gravity]],guides}};
+}
+
+
+
+/* Local renderer. An orthographic camera looks at the apparatus.
+   All surfaces are procedural. The environment and material samples are
+   reused across frames; positions and the projecting circles are live. */
+const TWOPI=2*Math.PI, D=Math.PI/180;
+const icy=[52,238,234], honey=[252,183,73], ivory=[222,241,247];
+const rgba=(v,a)=>"rgba("+v.join(",")+","+clamp(a)+")";
+const ramp=(x)=>clamp(x)**2*(3-2*clamp(x));
+function stopsOf(g,pairs){
+  for(const [p,c] of pairs)g.addColorStop(p,c);
+  return g;
+}
+function arcPath(ctx,x,y,r,from=0,to=TWOPI) {
+  ctx.beginPath();ctx.arc(x,y,Math.max(.001,r),from,to);
+}
+function strokeCircle(ctx,x,y,r,color,line=1){
+  arcPath(ctx,x,y,r);ctx.strokeStyle=color;ctx.lineWidth=line;ctx.stroke();
+}
+function disc(ctx,x,y,r,color){
+  arcPath(ctx,x,y,r);ctx.fillStyle=color;ctx.fill();
+}
+function segment(ctx,x,y,X,Y,color,line=1){
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=line;ctx.stroke();
+}
+function cloud(ctx,x,y,r,tint,opacity=.5,vRatio=1,rotation=0){
+  if(!(r>0&&opacity>0&&vRatio>0))return;
+  ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(1,vRatio);
+  const g=ctx.createRadialGradient(0,0,0,0,0,r);
+  g.addColorStop(0,rgba(tint,opacity));g.addColorStop(.25,rgba(tint,opacity*.65));
+  g.addColorStop(.63,rgba(tint,opacity*.2));g.addColorStop(1,rgba(tint,0));
+  ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore();
+}
+function seeded(seed) {
+  return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+}
+function surface(w,h) {
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));
+  return c;
+}
+function pinLight(x,y,w,h,soft=.08) {
+  const d=Math.max(Math.abs(x)-w,Math.abs(y)-h);
+  return 1-ramp((d+soft)/(2*soft));
+}
+function bell(x){return Math.exp(-x*x);}
+/* Evaluate an actual sphere against a rectangular light rig once per material.
+   The glass layer bends the transmitted rays at both interfaces. Reflections
+   are evaluated separately, with a fifth-order Fresnel falloff. */
+const marbleCache=new Map();
+function sphereMaterial(name) {
+  if(marbleCache.has(name))return marbleCache.get(name);
+  const size=name.startsWith("large")?540:148,kind=name.replace("large",""),
+    canvas=surface(size,size),ctx=canvas.getContext("2d"),arr=ctx.createImageData(size,size),
+    pixels=arr.data, blue=kind==="blue", gold=kind==="gold",sil=!blue&&!gold;
+  const alloy=blue?[.105,.82,.86]:gold?[.98,.58,.155]:[.84,.92,.97];
+  const cold=[.66,.91,1], warm=[1,.80,.5],glass=blue?[.00,.48,.64]:gold?[.9,.345,.035]:[.29,.45,.53];
+  const eta=1/1.48;
+  for(let y=0;y<size;y++){
+    const ny=1-(2*y+1)/size;
+    for(let x=0;x<size;x++){
+      const nx=(2*x+1)/size-1,r2=nx*nx+ny*ny;
+      if(r2>1)continue;
+      const k=4*(y*size+x),nz=Math.sqrt(1-r2),rad=Math.sqrt(r2);
+      const rx=2*nz*nx,ry=2*nz*ny,rz=2*nz*nz-1,
+        az=Math.atan2(rx,rz),fr=(1-nz)**5;
+      const bend=2*(Math.acos(nz)-Math.asin(rad*eta));
+      const tx=-Math.sin(bend)*nx/Math.max(1e-9,rad),ty=-Math.sin(bend)*ny/Math.max(1e-9,rad);
+      const key=pinLight(az+.68+.09*ry,ry-.66+.04*rx,.43,.184,.035);
+      const strip=pinLight(az+1.39+.32*ry,ry-.26,.065,.48,.043);
+      const side=pinLight(az-1.68+.38*ry,ry-.11,.11,.47,.044);
+      const crown=pinLight(az-.39,ry-.915,.9,.025,.021);
+      const kick=bell((az-2.39)/.38)*bell((ry-.45)/.75);
+      const bounce=pinLight(az+.13,ry+.74,.47,.07,.068);
+      const band=bell((ry+.48+.15*Math.sin(az))/0.085);
+      const light=bell((nx+.33)/.125)*bell((ny-.408)/.112);
+      const arc=bell((rad-.875)/.053)*ramp((-ny+nx*.17+.4)*1.7);
+      const caustic=bell((ty-.58)/.25)*bell((tx+.22)/.5);
+      const fill=bell((nx+.45)/.68)*bell((ny-.5)/.7);
+      const thinRim=bell((rad-.983)/.0125);
+      const caustic2=bell((rad-.756)/.023)*bell((nx-.15)/.56)*ramp(-ny*4);
+      const inside=bell((ty-.18+tx*.05)/.048)*bell((tx+.31)/.2);
+      const band2=bell((ry-.026)/.034)*bell((az-.42)/1.53);
+      const floor=bell((ry+.93)/.17);
+      const glow=bell((nx-.26)/.45)*bell((ny+.57)/.35);
+      const cap=ramp((ny-.05)*3);
+      const lightLine=pinLight(az-2.99,ry+.15,.081,.65,.044)+pinLight(az+3.05,ry-.17,.052,.55,.04);
+      for(let j=0;j<3;j++) {
+        const tint=alloy[j];
+        const top=.5+.45*ry;
+        let c=.006+(.036+.28*top*top+.44*fill)*tint*tint;
+        c+=((sil?.19:.27)*cap+1.5*caustic+.35*inside+(sil?.4:1.32)*glow+.13)*glass[j]*glass[j];
+        c*=1-.68*bell((ry+.22)/.17)*bell(az/2.4);
+        c+=.075*floor*warm[j]+band*(.014+.20*tint)*warm[j]+band2*(.05+.12*tint);
+        c+=arc*(.28+1.1*tint)*tint+.69*caustic2*tint+.14*kick*tint;
+        c+=fr*(.26+1.7*tint)+1.04*thinRim*(.59+tint);
+        c+=.82*kick*cold[j]*tint+1.06*bounce*(.015+tint)*tint;
+        c+=(.24+.76*tint)*(1.6*crown+1.75*strip*warm[j]+3.1*side*cold[j]+lightLine*1.17);
+        c+=key*(1.8+2.8*tint)+light*(3+3.7*tint);
+        if(blue&&j===0)c*=.19+.81*(key+light+side+thinRim+fr);
+        if(gold&&j===2)c*=.40+.6*(key+light+side+thinRim+fr);
+        pixels[k+j]=Math.round(255*Math.pow(clamp((1-Math.exp(-1.55*c))*1.04),.49));
+      }
+      pixels[k+3]=Math.round(255*clamp((1-rad)*size*.52));
+    }
+  }
+  ctx.putImageData(arr,0,0);marbleCache.set(name,canvas);return canvas;
+}
+function orb(ctx,x,y,r,kind,glow=0,large=false) {
+  const t=kind==="blue"?icy:kind==="gold"?honey:ivory;
+  cloud(ctx,x,y+r*.27,1.43*r,[0,7,8],.8,.89);
+  if(glow>0)cloud(ctx,x,y,r*2.8,t,glow*(large?.23:.54));
+  const texture=sphereMaterial((large?"large":"")+kind);
+  ctx.drawImage(texture,x-r,y-r,r*2,r*2);
+  strokeCircle(ctx,x,y,r-.32,rgba(t,.76),large?1:.7);
+  if(!large) {
+    cloud(ctx,x-.32*r,y-.39*r,r*.66,[239,255,255],.6);
+    disc(ctx,x-.28*r,y-.34*r,r*.142,"#ffffff");
+  }
+}
+function brassLine(ctx,x0,y0,x1,y1,muted=false){
+  const mods=muted?["#34251a","#705131","#31291e","#947347","#31251a","#654c2e"]:
+    ["#9a6b3e","#ffdd98","#976339","#f7dc9f","#53412c","#eeb574"];
+  return stopsOf(ctx.createLinearGradient(x0,y0,x1,y1),mods.map((c,i)=>[i/5,c]));
+}
+function brassRod(ctx,x,y,X,Y,r,blue=false) {
+  const len=Math.hypot(X-x,Y-y);
+  if(len<.001)return;
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(Y-y,X-x));ctx.lineCap="round";
+  const w=Math.max(1.6,r*.0145);
+  segment(ctx,-r*.111,1.5,len+r*.07,1.5,"#050e0daa",w+1.8);
+  let linear=stopsOf(ctx.createLinearGradient(0,-w/2,0,w/2),[
+    [0,"#382812"],[.21,"#c89f61"],[.44,"#f9e6bd"],[.75,"#9e835a"],[1,"#36291b"]]);
+  ctx.fillStyle=linear;ctx.fillRect(-r*.095,-w/2,len+r*.191,w);
+  const glint=stopsOf(ctx.createLinearGradient(0,0,len,0),[[0,"#ffeca06b"],[.07,"#faf4d2"],[.39,"#fff8df30"],[.6,"#ffffff74"],[.7,"#fff8bf"],[1,"#b2794622"]]);
+  segment(ctx,-r*.08,-.24,len+r*.08,-.24,glint,.74);
+  function cap(a,extend) {
+    ctx.save();ctx.translate(a,0);ctx.scale(extend,1);
+    const b=Math.max(2.1,r*.0218),on=blue?"#5af2e9":"#f6ca7c";
+    ctx.fillStyle=brassLine(ctx,0,-b,0,b);ctx.fillRect(.064*r,-b,r*.054,b*2);
+    ctx.fillStyle="#412b1b";ctx.fillRect(r*.077,-b,r*.006,b*2);
+    ctx.fillStyle=on;ctx.fillRect(r*.085,-b,r*.008,b*2);
+    ctx.fillStyle=brassLine(ctx,0,-b*1.24,0,b*1.24);ctx.fillRect(r*.113,-b*1.24,r*.014,b*2.48);
+    ctx.fillStyle="rgba(255,222,142,.87)";ctx.fillRect(r*.114,-b*1.2,.65,b*2.4);
+    ctx.restore();
+  }
+  cap(0,-1);cap(len,1);ctx.restore();
+}
+function luminousRing(ctx,x,y,r,aspect,tint,energy=1){
+  if(r<.65||energy<=.001||aspect<=.01)return;
+  ctx.save();ctx.translate(x,y);ctx.scale(aspect,1);ctx.globalCompositeOperation="lighter";
+  const factor=clamp(r/90,.55,1.23);
+  for(const [w,a] of [[35,.018],[22,.03],[13,.045],[9,.065],[6,.12],[3.6,.21],[1.82,.56]]){
+    strokeCircle(ctx,0,0,r,rgba(tint,a*energy),w*factor);
+  }
+  strokeCircle(ctx,0,0,r,rgba(tint,.89*energy),1.54);
+  strokeCircle(ctx,0,0,r,rgba([253,255,238],.8*energy),.81);
+  ctx.restore();
+}
+function pin(ctx,x,y,r,screw=true){
+  disc(ctx,x,y+1.4,r*1.16,"#081212");
+  disc(ctx,x,y,r,brassLine(ctx,x-r,y-r,x+r,y+r));
+  disc(ctx,x,y,r*.67,"#45382a");disc(ctx,x,y,r*.55,brassLine(ctx,x,y-r*.56,x,y+r*.58));
+  if(screw)segment(ctx,x-.43*r,y+.23*r,x+.42*r,y-.23*r,"#271f17",Math.max(.68,r*.179));
+}
+function dial(ctx,cx,cy,R,sx=1,opacity=1) {
+  ctx.save();ctx.translate(cx,cy);ctx.scale(Math.max(.2,sx),1);ctx.globalAlpha=opacity;
+  const k=R/200;
+  const rim=brassLine(ctx,-.93*R,-R,.75*R,.94*R),
+    tarnish=brassLine(ctx,-.22*R,-R,.41*R,.92*R,true);
+  strokeCircle(ctx,0,2*k,1.143*R,"rgba(0,5,4,.49)",7*k);
+  strokeCircle(ctx,0,0,R*1.143,tarnish,5.6*k);
+  strokeCircle(ctx,0,0,R*1.154,rim,1.85*k);
+  strokeCircle(ctx,0,0,R*1.132,rim,.98*k);
+  strokeCircle(ctx,0,0,R*1.105,tarnish,.74);
+  strokeCircle(ctx,0,0,R*1.199,tarnish,1.03);
+  strokeCircle(ctx,0,0,R*1.205,rim,.5);
+  for(let i=0;i<144;i++){
+    const a=TWOPI*i/144,sa=Math.sin(a),ca=Math.cos(a),big=i%6===0,cardinal=i%18===0;
+    const end=cardinal?1.045:big?1.057:1.082;
+    segment(ctx,sa*R*end,ca*R*end,sa*R*1.101,ca*R*1.101,
+      rgba([237,188,112],(big?.8:.49)*(.85+.15*Math.cos(a*4+2))),Math.max(.62,k*(big?1.15:.78)));
+    if(i%18===0&&i%36!==0)pin(ctx,sa*R*1.144,ca*R*1.144,Math.max(2.3,3.95*k));
+  }
+  ctx.restore();
+}
+function studio(w,h,dpr,collision) {
+  const c=surface(w*dpr,h*dpr),ctx=c.getContext("2d");
+  const rng=seeded(22132);
+  ctx.scale(dpr,dpr);
+  const bg=stopsOf(ctx.createLinearGradient(0,0,w*.88,h),[
+    [0,"#081818"],[.26,"#0b2425"],[.57,"#102321"],[.86,"#131c19"],[1,"#0c1212"]]);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  cloud(ctx,.34*w,.28*h,w*.62,[23,102,99],.57,.76,-.4);
+  cloud(ctx,.71*w,.50*h,w*.45,[130,89,41],.32,.87,-.95);
+  cloud(ctx,.21*w,.69*h,w*.45,[3,74,83],.46,.95,-.8);
+  cloud(ctx,.53*w,.82*h,w*.34,[9,12,14],.38);
+  for (let i=0;i<50;i++){
+    const x=lerp(.09,.95,rng())*w,l=2+rng()*w*.15;
+    cloud(ctx,x,rng()*.43*h,l,x<w*.5?[105,208,180]:[251,191,114],.012+.021*rng(),w/l*.77,.32);
+  }
+  const v=ctx.createRadialGradient(w*.48,h*.48,0,w*.48,h*.48,Math.max(w,h)*.62);
+  stopsOf(v,[[0,"#00000000"],[.54,"#01070931"],[1,"#020708e1"]]);
+  ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/675;i++){
+    const x=rng()*w,y=rng()*h,r=.32+(rng()**3)*1.5;
+    const a=.025+.50*(rng()**3);
+    const tint=x+(.1-rng()*.2)*w>w*.48?[248,201,129]:[164,244,233];
+    if(r>.85){cloud(ctx,x,y,r*3.4,tint,a*.35);cloud(ctx,x,y,r,tint,a*.69);}
+    else disc(ctx,x,y,r,rgba(tint,a*.75));
+  }
+  // A small amount of fixed, spatial dithering softens low-light banding.
+  const tile=surface(181,197),tc=tile.getContext("2d"),tex=tc.createImageData(181,197);
+  for(let i=0;i<tex.data.length;i+=4){
+    let n=rng()>.5?255:0;tex.data[i]=n;tex.data[i+1]=n;tex.data[i+2]=n;tex.data[i+3]=rng()*4;
+  }
+  tc.putImageData(tex,0,0);ctx.fillStyle=ctx.createPattern(tile,"repeat");ctx.fillRect(0,0,w,h);
+  if(collision)cloud(ctx,.5*w,.4*h,.51*w,[18,48,48],.25);
+  return c;
+}
+
+/* Live view. Physical distances use one orthographic scale on all axes.
+   Hints, contact marks, the dial and the luminous loci are annotations. */
+function arrows(ctx,p,r,ratio,tint,dim=1) {
+  const [x,y]=p;
+  ctx.save();ctx.globalAlpha=dim;
+  for (const d of [-1,1]) {
+    const len=clamp(r*.6,5,8),eg=r+clamp(8*ratio,6,11);
+    ctx.beginPath();ctx.moveTo(x+d*eg,y-len*.8);ctx.lineTo(x+d*(eg+len*.84),y);
+    ctx.lineTo(x+d*eg,y+len*.8);ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.lineWidth=1.65;ctx.strokeStyle=tint;ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawHint(ctx,P,r,w,h,ray,alpha,collision) {
+  if(alpha<.002)return;
+  const [x,y]=P, small=w<525, k=clamp(w/840,.78,1.18);
+  ctx.save();ctx.globalAlpha=alpha;
+  // Always approach the bead from outside the dial, even on narrow phones.
+  let side=-1;
+  let tx=x+side*(r+74*k), ty=y+(.55*ray);
+  if(collision){side=1;tx=x+.84*r+78*k;ty=y+.77*r;}
+  tx=clamp(tx,small?41:50,w-(small?41:50));
+  ty=clamp(ty,72,h-(w<=600&&h>300?127:101));
+  if(!collision&&x<112){tx=Math.max(40,x-38);ty=Math.min(y+ray*.61,h-118);}
+  const tx0=tx-side*4*k, ty0=ty-14*k;
+  const px=collision?x+.74*r+6:x+(r+6)*.56*side;
+  const py=collision?y+.72*r+5:y+(r+7)*.89;
+  const controlX=tx0-(collision?-1:side)*.6*k,controlY=collision?py+.42*r:py+22*k;
+  ctx.lineWidth=1.22;ctx.strokeStyle=collision?"#f4ddb3":"#b6efec";
+  ctx.beginPath();ctx.moveTo(tx0,ty0);ctx.quadraticCurveTo(controlX,controlY,px,py);ctx.stroke();
+  let a=Math.atan2(py-controlY,px-controlX);
+  ctx.beginPath();ctx.moveTo(px-6*Math.cos(a-.45),py-6*Math.sin(a-.45));
+  ctx.lineTo(px,py);ctx.lineTo(px-6*Math.cos(a+.45),py-6*Math.sin(a+.45));ctx.stroke();
+  ctx.font="italic "+(small?15:17)+"px Georgia,serif";ctx.textAlign="center";ctx.fillStyle="#f4fbf5";
+  ctx.fillText("Drag me",tx,ty);ctx.restore();
+}
+function stand(ctx,P,r) {
+  const [x,y]=P;
+  const k=clamp(r*.014,.85,4),b=r*.065;
+  ctx.save();ctx.translate(x,y);
+  const sh=brassLine(ctx,-b,0,b,0);
+  const ht=r*.129;
+  ctx.fillStyle=sh;ctx.fillRect(-.35*b,.06*r,b*.7,ht);
+  ctx.fillStyle=sh;ctx.fillRect(-b,.187*r,b*2,k*2);
+  ctx.fillStyle="#121612";ctx.fillRect(-.67*b,.152*r,b*1.34,k*1.5);
+  ctx.fillStyle=sh;ctx.fillRect(-.69*b,.136*r,b*1.38,k*1.48);
+  ctx.restore();
+}
+function raceBase(ctx,cx,cy,s,angle) {
+  const u=cy+(1.207+.034*angle)*s;
+  const span=s*(1.34-.16*angle);
+  const g=stopsOf(ctx.createLinearGradient(cx-span,u,cx+span,u),[
+    [0,"#050b0b00"],[.2,"#1a2621cc"],[.5,"#465349"],[.8,"#1c2520d9"],[1,"#050b0b00"]]);
+  ctx.save();ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,u,span,(.016+.097*angle)*s,.0,0,TWOPI);ctx.fill();
+  let fade=stopsOf(ctx.createLinearGradient(cx-span,u,cx+span,u),[
+    [0,"#e2bf7900"],[.25,"#c18c4e72"],[.46,"#ffc675c8"],[.62,"#dfa061b8"],[.85,"#b1885520"],[1,"#33231200"]]);
+  ctx.lineWidth=Math.max(1.3,.009*s);ctx.strokeStyle=fade;ctx.stroke();
+  cloud(ctx,cx,u+8,span,[0,5,4],.53,.063);
+  ctx.restore();
+}
+function renderCircle(ctx,w,h,model,state,fx) {
+  const t=state.t, motion=sampleGuides(model,t),a=fx.angle;
+  const compact=w<600 && h>380;
+  const top=w<510?55:27, bottom=(compact?118:86)+(compact?18:34)*a, useful=h-top-bottom;
+  const radius=Math.max(1,Math.min((w-32)/2.59,useful/2.53,(top+useful*.5-9)/1.405));
+  const cx=w*.5,cy=top+useful*.5+radius*.02;
+  const az=a*57*D,el=a*12*D,dx=Math.cos(az),dy=Math.sin(az),z=Math.cos(el),v=Math.sin(el);
+  const project=([X,Y,Z])=>[cx+radius*(X*dx+Y*dy),cy-radius*((Z-1)*z+v*(Y*dx-X*dy)),(Y*dx-X*dy)*z-Z*v];
+  const beadR=radius*model.radius;
+  const dialCenter=project([0,.74,1]);
+  dial(ctx,dialCenter[0],dialCenter[1],radius,dx,1-.44*a);
+  raceBase(ctx,cx,cy,radius,a);
+  if(a>.005) {
+    ctx.save();ctx.globalAlpha=clamp(a*2);
+    for(const q of model.stops)stand(ctx,project(q),radius);
+    ctx.restore();
+  }
+  if(a<.95) {
+    ctx.save();ctx.globalAlpha=1-ramp(a*2);
+    stand(ctx,[cx,cy+radius],radius);ctx.restore();
+  }
+  const starts=model.starts.map(project), ends=model.stops.map(project);
+  const points=motion.points.map(project);
+  const order=[4,3,2,1,0];
+  for(const i of order)brassRod(ctx,starts[i][0],starts[i][1],ends[i][0],ends[i][1],radius,i===0);
+  if(fx.originalMark && !state.playing && a<.05 && model.offset!==0 && !model.repair) {
+    const o=project([-.8,-.56,.4]);
+    strokeCircle(ctx,o[0],o[1],beadR,"#f5eac3aa",1);
+  }
+  const shine=1-ramp(a/.56);
+  if(shine>0) {
+    const r=motion.gold*radius,b=motion.blue*radius;
+    luminousRing(ctx,cx,cy+radius-r,r,dx,honey,shine);
+    if(!model.share)luminousRing(ctx,cx,cy+radius-b,b,dx,icy,shine*clamp(Math.abs(r-b)/2,.44,1));
+  }
+  const us=t-model.silver,ub=t-model.blue;
+  const flash=(dt)=>dt>=0?Math.exp(-dt*23):0;
+  const atEnd=[flash(ub),flash(us),flash(us),flash(us),flash(us)];
+  if(a<.12)cloud(ctx,cx,cy+radius,radius*.33,model.share?honey:icy,.48*flash(Math.max(us,ub)));
+  // The bead order is resolved in camera space. Near the finish several
+  // disjoint lanes project onto one spot in the front-facing diagram.
+  for (const i of order.slice().sort((i,j)=>points[j][2]-points[i][2])) {
+    const [x,y]=points[i], glow=atEnd[i];
+    if(glow>.03)strokeCircle(ctx,x,y,beadR*(1+2.5*(1-glow)),rgba(i===0?icy:honey,glow*.88),1.5);
+    orb(ctx,x,y,beadR,i===0?"blue":"silver",(i===0?.75:.22)+glow*.52);
+  }
+  const grab=points[0];
+  if(!state.playing&&t<.00001){
+    const d=fx.active||fx.focused;
+    strokeCircle(ctx,...grab.slice(0,2),beadR+(d?5:3.2),d?"#b5fff9":"#90fff0a6",d?1.7:1);
+    arrows(ctx,grab,beadR,radius/180,"#a1fff4",d?1:.88);
+    if(a<.05 && !d)drawHint(ctx,grab,beadR,w,h,radius,fx.hint,false);
+  } else if(fx.focused)strokeCircle(ctx,grab[0],grab[1],beadR+5,"#ccfff9",2);
+  return {grab,r:beadR,scale:radius*dx,originX:project([-.8,-.56,.4])[0], motion,project,points,ends};
+}
+function rule(ctx,X,Y,R,lines,fg) {
+  const left=X-R*1.37,right=X+R*1.37;
+  const g=stopsOf(ctx.createLinearGradient(left,0,right,0),[[0,rgba(fg,0)],[.2,rgba(fg,.54)],[.5,rgba(fg,.57)],[.8,rgba(fg,.54)],[1,rgba(fg,0)]]);
+  segment(ctx,left,Y,right,Y,g,1.2);
+  for(let i=-60;i<=60;i++) {
+    const x=X+i/50*R;
+    const l=R*(i%10===0?.058:i%5===0?.037:.018);
+    segment(ctx,x,Y,x,Y+lines*l,rgba(fg,(i%10===0?.72:.46)*clamp((60-Math.abs(i))*.08)),.8);
+  }
+}
+/* A cross-section through the actual two nearest surface points, centered
+   at their midpoint. Rotate into the normal to the surfaces. Compute
+   the arc drop as x²/(r + sqrt(r²−x²)), including at extreme zoom. */
+function contactLens(ctx,w,Y,R,mid,model,a) {
+  const r=Math.min(w*.135,R*.57,78), side=model.x>=0?-1:1;
+  const X=side===-1?r+w*.055:w-r-w*.055;
+  const alternative=sampleContact(model,model.nearest/model.fps).gap;
+  const scale=lensScale(R,r,a.gap||alternative);
+  const space=a.gap*R*scale;
+  const rad=.5*R*scale;
+  ctx.save();
+  ctx.setLineDash([3,4]);
+  segment(ctx,mid+side*10,Y,X-side*r,Y,"#f6fff489",1.2);
+  ctx.setLineDash([]);
+  strokeCircle(ctx,mid,Y,8.5,"#f4fff7ac",1);
+  ctx.translate(X,Y);
+  cloud(ctx,0,0,r*1.35,[0,7,10],.98);
+  disc(ctx,0,0,r+3,"#08201ffe");
+  ctx.save();
+  arcPath(ctx,0,0,r);ctx.clip();
+  ctx.rotate(Math.atan(a.dx));
+  for(const sign of [-1,1]){
+    const upper=sign<0;
+    const g=stopsOf(ctx.createLinearGradient(0,sign*space*.5,0,sign*r),[
+      [0,upper?"#beffff":"#ffe8a7"],[.07,upper?"#59dad9":"#f2be68"],
+      [.38,upper?"#237579":"#925328"],[1,upper?"#0b2c37":"#311e18"]]);
+    ctx.beginPath();
+    for(let i=0;i<=80;i++){
+      const u=r*(i/40-1);
+      const v=sign*(space*.5+arcDrop(rad,u));
+      if(i===0)ctx.moveTo(u,v);else ctx.lineTo(u,v);
+    }
+    ctx.strokeStyle=upper?"#ddffff":"#fff1c6";ctx.lineWidth=1.3;ctx.stroke();
+    ctx.lineTo(r,r*sign);ctx.lineTo(-r,r*sign);ctx.closePath();
+    ctx.fillStyle=g;ctx.fill();
+  }
+  if(!a.atTouch){
+    const q=space/2;
+    for(const sign of [-1,1]){
+      const tip=sign*(q+2);
+      segment(ctx,0,tip,0,tip+sign*r*.32,"#eafdfbdc",1);
+      for(const d of [-1,1])segment(ctx,0,tip,d*r*.055,tip+sign*.095*r,"#f6fffaff",1.4);
+    }
+  }else{
+    cloud(ctx,0,0,r*.42,[255,251,198],.88);
+    disc(ctx,0,0,3.1,"#fffff4");
+  }
+  ctx.restore();
+  strokeCircle(ctx,0,0,r,"#d9fcf7c2",1.15);
+  strokeCircle(ctx,0,0,r+3,"#c3e2dd53",1);
+  ctx.font="500 "+(r<53?11:12)+"px -apple-system, sans-serif";
+  ctx.textAlign="center";ctx.fillStyle="#effffb";
+  const label=scale>=1e9?scale/1e9+"B":scale>=1e6?scale/1e6+"M":scale>=1e4?scale/1e3+"k":String(scale);
+  ctx.fillText(label+"× zoom",0,r+20);
+  ctx.restore();
+}
+function renderContact(ctx,w,h,model,state,fx) {
+  const t=state.t,a=sampleContact(model,t),hz=model.fps,
+    K=w<600&&h>380?1:0, top=K?66:42,bottom=K?127:98, available=h-top-bottom,
+    R=Math.max(1,Math.min((w-24)/3.44,available/2.59)),r=R/2,X=w/2,Y=top+available/2;
+  const y=Y-r,x=X+R*a.x, tx=X+R*model.x,ty=Y+r, markY=y-r-R*.106;
+  cloud(ctx,x,y,R*1.22,[13,131,152],.17);
+  cloud(ctx,tx,ty,R*1.18,[181,111,30],.14);
+  // Camera exposures are uniformly spaced in time and non-uniform in space.
+  const upper=[152,232,222];
+  rule(ctx,X,markY,R,-1,upper);
+  rule(ctx,X,ty+r+.11*R,R,1,[232,179,98]);
+  const xAt=(i)=>X+R*(2*(i/hz)**2-1);
+  const stride=Math.max(1,Math.ceil(hz/(w<530?18:52)));
+  for(let i=0;i<=hz;i+=stride) {
+    const xx=xAt(i);
+    disc(ctx,xx,markY,2.35,"#091616");
+    disc(ctx,xx,markY,i===frameAt(model,t)&&state.frameMode?3.55:1.64,rgba(icy,.89));
+  }
+  const arrowY=markY+.011*R;
+  segment(ctx,x,arrowY,x,y-r,rgba(icy,.52),1.1);
+  disc(ctx,x,markY,3.5,"#97fffa");cloud(ctx,x,markY,13,icy,.6);
+  const y0=ty+r+R*.11;
+  segment(ctx,tx,ty+r,tx,y0,rgba(honey,.66),1);pin(ctx,tx,y0,4);
+  ctx.save();ctx.setLineDash([2,5]);
+  segment(ctx,tx,markY+8,tx,y0-7,rgba(honey,.48),1.1);
+  segment(ctx,X-1.28*R,y,X+1.28*R,y,rgba(icy,.46),1);
+  ctx.restore();
+  if(model.fps<=12) {
+    for(let i=0;i<=hz;i++) {
+      const xx=xAt(i);
+      if(Math.abs(xx-x)<.03*R)continue;
+      const c=i===model.nearest;
+      strokeCircle(ctx,xx,y,r,rgba(icy,state.frameMode?(c?.38:.15):(c?.18:.085)),c?1.25:.85);
+      disc(ctx,xx,y,1.65,rgba(icy,.64));
+    }
+  } else {
+    ctx.save();ctx.setLineDash([2.5,5]);
+    strokeCircle(ctx,X-R,y,r,"#90ece92e");strokeCircle(ctx,X+R,y,r,"#90ece92e");
+    ctx.restore();
+  }
+  const gapAlpha=ramp(1-Math.abs(a.dx)/.64);
+  cloud(ctx,tx,ty+r+R*.11,r,honey,.55,.039);
+  cloud(ctx,x,markY,r,icy,.32,.045);
+  orb(ctx,tx,ty,r,"gold",.34+gapAlpha*.21,true);
+  orb(ctx,x,y,r,"blue",.43+gapAlpha*.36,true);
+  if(gapAlpha>.02) {
+    const halfX=lerp(x,tx,.5);
+    cloud(ctx,halfX,Y,r*.64,honey,gapAlpha*.38,.34);
+    cloud(ctx,halfX,Y,r*.49,icy,gapAlpha*.19,.31);
+    if(a.atTouch) {
+      cloud(ctx,halfX,Y,r*1.1,[255,231,160],.93,.039);
+      cloud(ctx,halfX,Y,r*.24,[250,250,214],.99);
+      disc(ctx,halfX,Y,3.4,"#fffdeb");
+    }
+  }
+  if((!state.playing||state.freeze) && !fx.active && a.gap<.052 && R>=52){
+    contactLens(ctx,w,Y,R,(x+tx)/2,model,a);
+  }
+  if(!state.playing){
+    const d=fx.focused||fx.active;
+    if(d)strokeCircle(ctx,tx,ty,r+5,"#ffeaba",1.5);
+    arrows(ctx,[tx,ty],r,1.35,"#ffdc90",1);
+    if(!d)drawHint(ctx,[tx,ty],r,w,h,R,fx.hint,true);
+  }
+  return {grab:[tx,ty],r,scale:R,originX:X, motion:a,points:[[x,y],[tx,ty]]};
+}
+class Optics {
+  constructor(canvas) {
+    this.canvas=canvas;
+    this.ctx=canvas.getContext("2d",{alpha:false});
+    this.glass=null;
+    this.view=null;
+    this.metrics=null;
+  }
+  fit(){
+    const r=this.canvas.getBoundingClientRect(),w=r.width,h=r.height;
+    const dpr=Math.min(2.5,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(w*h||1)));
+    if(!w||!h)return;
+    if(this.metrics&&this.metrics.w===w&&this.metrics.h===h&&this.metrics.dpr===dpr)return;
+    this.metrics={w,h,dpr};
+    this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(h*dpr);
+    this.glass=null;
+  }
+  draw(model,s,fx){
+    if(!this.metrics)this.fit();
+    if(!this.metrics)return;
+    const {w,h,dpr}=this.metrics,ctx=this.ctx;
+    if(!this.glass||this.last!==s.experiment){
+      this.glass=studio(w,h,dpr,s.experiment===1);this.last=s.experiment;
+    }
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.drawImage(this.glass,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    this.view=s.experiment?renderContact(ctx,w,h,model,s,fx):renderCircle(ctx,w,h,model,s,fx);
+    return this.view;
+  }
+}
+
+
+const $=id=>document.getElementById(id);
+const icon=(id,small="")=>'<svg class="icon '+small+'" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+const setIcon=(id,name)=>$(id).querySelector("use").setAttribute("href","#i-"+name);
+const label=(id,s)=>{$(id).setAttribute("aria-label",s);$(id).title=s;};
+const press=(id,x)=>$(id).setAttribute("aria-pressed",String(x));
+const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
+const titles=["The Broken Circle","The Collision Between Frames"];
+const questions=["Five beads, five slopes. Can you get them to the bottom at the same time?",
+  "The two balls touch for a single instant. Can you catch it on camera?"];
+const worlds=["Earth","Moon","Mars"];
+const state=releaseDefault();
+const saved=[null,null];
+let model=solve(REFERENCE,state);
+const stage=new Optics($("picture"));
+const fx={active:false,hint:1,angle:0,focused:false,originalMark:false};
+let angleRun=null,settle=null,raf=0,prevTick=0,grab=null,inFull=false;
+let audio=null,previousFocus=null;
+const hideHint=()=>{fx.hint=0;};
+const fmt=(x,dec=2)=>Number(x.toFixed(dec)).toString();
+const msText=(t,d=2)=>(1000*t).toFixed(d)+" ms";
+function durationDiff(dt) {
+  if(!dt)return "0 ms";
+  const d=Math.abs(dt);
+  if(d<.0001)return fmt(d*1e6,2)+" μs";
+  return (d*1000).toFixed(2)+" ms";
+}
+function gapText(d){
+  if(d===0)return "Touching";
+  if(d<1e-11)return "Under 0.01 nm apart";
+  if(d<.000001)return fmt(d*1e9,2)+" nm apart";
+  if(d<.0001)return fmt(d*1e6,2)+" μm apart";
+  if(d<.01)return fmt(d*1000,3)+" mm apart";
+  return fmt(d*100,2)+" cm apart";
+}
+function offsetText(x,solved=false) {
+  if(solved)return "On the circle";
+  if(x===0)return state.experiment?"Centered":"On the circle";
+  return fmt(Math.abs(x)*100,3)+" cm "+(x<0?"left":"right");
+}
+function ensureAudio(){
+  if(state.muted||!(window.AudioContext||window.webkitAudioContext))return;
+  try {
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==="suspended")audio.resume().catch(()=>{});
+  } catch(_){audio=null;}
+}
+function ping(hz,amp=.085,len=.52,when=0){
+  if(state.muted||!audio||audio.state!=="running")return;
+  const at=audio.currentTime+Math.max(0,when);
+  for (const [n,v,l] of [[1,1,1],[2.002,.22,.44],[2.989,.065,.3]]){
+    const g=audio.createGain(),o=audio.createOscillator();
+    o.frequency.value=hz*n;
+    g.gain.setValueAtTime(.00001,at);
+    g.gain.exponentialRampToValueAtTime(amp*v,at+.004);
+    g.gain.exponentialRampToValueAtTime(.00001,at+len*l);
+    o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+len*l+.02);
+  }
+}
+function primeTones(){
+  ensureAudio();
+  const sound=audio;
+  const chime=()=>{if(audio===sound){ping(587.33,.08,.46);ping(880,.053,.48,.09);}};
+  if(sound?.state==="suspended")sound.resume().then(chime).catch(()=>{});else chime();
+}
+function crossed(old,now){
+  if(!state.experiment){
+    if(old<model.silver&&now>=model.silver)ping(587.33,.10,.98);
+    if(old<model.blue&&now>=model.blue)ping(880,.085,.92);
+  }else{
+    if(old<model.time&&now>=model.time&&(!state.frameMode||model.caught)) {
+      ping(739.99,.095,.65);ping(1108.73,.052,.67,.012);
+    }else if(state.frameMode&&model.fps<=12&&frameAt(model,now)!==frameAt(model,old)){
+      ping(305,.043,.06);
+    }
+  }
+}
+function shownTime() {
+  return state.experiment&&state.frameMode?frameAt(model,state.t)/model.fps:state.t;
+}
+function nowPlot(){
+  let data=model;
+  const clock=performance.now();
+  if(angleRun){
+    const u=clamp((clock-angleRun.start)/460);
+    fx.angle=lerp(angleRun.from,angleRun.to,ramp(u));
+    if(u===1)angleRun=null;
+  }
+  if(settle){
+    const u=clamp((clock-settle.start)/420);
+    if(u===1)settle=null;
+    else {
+      // A setup adjustment at zero time is distinct from running a simulation.
+      const a=settle.from,b=settle.to,q=ramp(u),p=a.map((v,i)=>lerp(v,b[i],q));
+      data={...model,starts:[p,...model.starts.slice(1)],E:[2*(p[0]**2+p[2]**2)/(model.g*p[2]),...model.E.slice(1)],share:false};
+    }
+  }
+  const t=shownTime(), view=stage.draw(data,{...state,t},fx);
+  if(!view)return;
+  const target=$("grab");
+  const size=Math.max(54,view.r*2+18);
+  target.style.cssText="left:"+view.grab[0]+"px;top:"+view.grab[1]+"px;width:"+size+"px;height:"+size+"px";
+  const live=$("live");
+  const compact=inFull||matchMedia("(max-width:960px)").matches;
+  let msg="";
+  if(!state.experiment) {
+    if(t>=model.last)msg=model.share?"All five together":"Blue "+$("result").textContent;
+    else if(t===0&&!state.playing&&!fx.hint&&compact)msg=model.share?"All five together":"Blue "+$("result").textContent;
+    else if(t>=model.first)msg= t>=model.silver?"Four down · one to go":"Blue finishes first";
+  }else if(state.t>0||state.playing||state.frameMode) {
+    const collision=view.motion;
+    const prefix=state.frameMode?"Frame "+frameAt(model,t)+"  ·  ":"";
+    msg=prefix+gapText(collision.gap)+(state.freeze?" · time frozen":"");
+  }else if(compact&&!fx.hint){
+    msg=model.caught?"Touch on frame "+model.nearest:"Frame "+model.nearest+" · "+$("result").textContent;
+  }
+  if(live.hidden!==!msg)live.hidden=!msg;
+  if($("liveText").textContent!==msg)$("liveText").textContent=msg;
+  $("reveal").hidden=!!(state.experiment||state.playing||state.angled||t<model.first);
+  const eventAt=state.experiment ? (state.frameMode ? (frameAt(model,t)===model.nearest?"frame":""):(t===model.time?"touch":"")) :
+    (model.share&&t===model.last?"both":t===model.silver?"silver":t===model.blue?"blue":"");
+  if($("times").dataset.current!==eventAt)$("times").dataset.current=eventAt;
+  const pct=t/model.duration;
+  $("seek").value=String(Math.round(pct*1000000));
+  $("seek").style.setProperty("--p",(pct*100)+"%");
+  $("seek").setAttribute("aria-valuetext",t.toFixed(5)+" seconds"+(state.experiment&&state.frameMode?", frame "+frameAt(model,t):""));
+  $("clock").textContent=t.toFixed(3)+" s";
+  $("previous").disabled=t<=0;$("following").disabled=t>=model.duration;
+  if(state.experiment&&!model.caught){
+    const j=chosenFrame(model,t);
+    const text="Catch on frame "+j;
+    if($("solve").lastElementChild.textContent!==text)$("solve").lastElementChild.textContent=text;
+  }
+  if(shouldRun())schedule();
+}
+function shouldRun(){return (state.playing||angleRun||settle)&&!document.hidden;}
+function schedule(){if(!raf)raf=requestAnimationFrame(tick);}
+function tick(ts){
+  raf=0;
+  if(state.playing){
+    const old=state.t;
+    const elapsed=Math.max(0,ts-prevTick);prevTick=Math.max(ts,prevTick);
+    const next=advancePlayback(model,state,elapsed,ts);
+    state.t=next.t;state.freeze=next.freeze;
+    crossed(old,state.t);
+    if(state.t>=model.duration){state.playing=false;playButton();}
+  }
+  nowPlot();
+}
+function playButton(){
+  const done=state.t>=model.duration&&!state.playing;
+  const action=state.playing?"Pause":done?"Replay":"Play";
+  $("play").lastElementChild.textContent=action;
+  $("play").setAttribute("aria-label",action);
+  $("play").title=action+" (space)";
+  setIcon("play",state.playing?"pause":done?"reset":"play");
+}
+function halt(){
+  state.playing=false;state.freeze=0;prevTick=0;playButton();
+}
+function play(){
+  if(state.playing){
+    halt();nowPlot();return;
+  }
+  ensureAudio();hideHint();settle=null;
+  if(state.t>=model.duration-1e-12)state.t=0;
+  prevTick=performance.now();state.playing=true;playButton();
+  if(state.t===0)ping(330,.038,.13);
+  nowPlot();
+}
+function goTo(t,forceMode){
+  halt();settle=null;
+  if(state.experiment && forceMode!==undefined) {
+    state.frameMode=forceMode;setViews();
+  }
+  state.t=clamp(t,0,model.duration);
+  if(state.experiment&&state.frameMode)state.t=Math.round(state.t*model.fps)/model.fps;
+  if(state.t!==0)hideHint();
+  playButton();nowPlot();
+}
+function drawTimeline(){
+  let marks="",ticks="";
+  if(state.experiment){
+    marks='<i class="diamond" style="left:'+(model.time*100)+'%"></i>';
+    if(model.fps<=60)ticks="<i></i>".repeat(model.fps+1);
+  } else if(!model.share){
+    marks='<i class="'+(model.first===model.silver?"warm":"")+'" style="left:'+(100*model.first/model.duration)+'%"></i>';
+  }
+  $("ticks").innerHTML=ticks;
+  $("markers").innerHTML=marks;
+}
+function setViews(){
+  const on=state.experiment?state.frameMode:state.angled;
+  press("view0",!on);press("view1",!!on);
+  label("view0",state.experiment?"Continuous motion":"Front view");
+  label("view1",state.experiment?"Camera frames":"Angled 3D view");
+  $("view0").lastElementChild.textContent=state.experiment?"Continuous":"Front";
+  $("view1").lastElementChild.textContent=state.experiment?"Frames":"3D";
+  setIcon("view0",state.experiment?"wave":"front");
+  setIcon("view1",state.experiment?"camera":"3d");
+}
+function switchView(which){
+  if(state.experiment){
+    if(state.frameMode===!!which)return;
+    // Preserve the comparison when switching back from the nearest camera frame.
+    const instant=shownTime();
+    if(!which&&instant===model.nearest/model.fps)goTo(model.time,false);
+    else if(which&&instant===model.time)goTo(model.nearest/model.fps,true);
+    else goTo(instant,!!which);
+  }else {
+    if(state.angled===!!which)return;
+    state.angled=!!which;
+    hideHint();
+    if(motionQuery.matches){angleRun=null;fx.angle=which;}
+    else angleRun={from:fx.angle,to:which,start:performance.now()};
+    setViews();nowPlot();
+  }
+}
+function timeChip(name,dot,t,label){
+  return '<button type="button" data-when="'+name+'" title="Show '+label+' at '+t+'" aria-label="Show '+label+' at '+t+'"><i class="dot '+dot+'"></i><span>'+label+' <strong>'+t+'</strong></span>'+icon("aim","small")+'</button>';
+}
+function refreshControl(){
+  const c=state.experiment===1;
+  const x=c?model.x:state.offset/1000;
+  const amount=offsetText(x,!c&&state.repaired);
+  const num=c?x*100:state.repaired?(model.solved[0]+.8)*1000:state.offset;
+  const limit=c?50:100;
+  const pct=50+50*num/limit;
+  $("amount").textContent=amount;
+  $("shift").min=String(-limit);$("shift").max=String(limit);
+  $("shift").step=Number.isInteger(num)?"1":"any";
+  $("shift").value=String(num);$("shift").style.setProperty("--p",pct+"%");
+  $("shift").setAttribute("aria-valuetext",amount);
+  $("grab").setAttribute("aria-valuemin",String(-limit));$("grab").setAttribute("aria-valuemax",String(limit));
+  $("grab").setAttribute("aria-valuenow",String(num));$("grab").setAttribute("aria-valuetext",amount);
+  $("selectedOption").innerHTML=c?state.rate.toLocaleString("en-US")+" fps":worlds[model.gravity]+'<em>'+model.g.toFixed(2)+' m/s²</em>';
+  $("planet").dataset.planet=String(state.gravity);
+  $("choose").value=c?String(state.rate):String(state.gravity);
+  $("result").classList.toggle("good",c?model.caught:model.share);
+  if(!c){
+    $("eyeline").textContent=model.repair?fmt(model.correction*100,2)+" cm "+(model.solved[2]>.4?"up":"down")+" the blue rail":model.share?"Finish times match":"Blue bead finishes";
+    $("result").textContent=model.share?"All five together":durationDiff(model.delta)+(model.delta<0?" early":" late");
+    $("times").innerHTML=timeChip("silver","silver",msText(model.silver),"Silver")+timeChip("blue","blue",msText(model.blue),"Blue");
+    $("solve").lastElementChild.textContent=state.repaired?"Undo the fix":model.share?"Break the tie":"Make it a tie";
+    setIcon("solve",state.repaired?"reset":model.share?"move":"tie");
+  }else{
+    $("eyeline").textContent=model.caught?"The camera catches it":"The nearest frame is";
+    $("result").textContent=model.caught?"Touch on frame "+model.nearest:durationDiff(model.delta)+(model.delta<0?" early":" late");
+    $("times").innerHTML=timeChip("touch","gold",msText(model.time),"Touch")+timeChip("frame","blue",msText(model.nearest/model.fps),"Frame "+model.nearest);
+    $("solve").lastElementChild.textContent=model.caught?"Move it between frames":"Catch on frame "+model.proposed;
+    setIcon("solve",model.caught?"move":"aim");
+  }
+  drawTimeline();setViews();playButton();nowPlot();
+}
+function adjust(n,snap=null){
+  const c=state.experiment;
+  n=Math.round(c?clamp(n,-50,50):clamp(n,-100,100));
+  if(c){state.target=n;state.snap=snap;}
+  else{state.offset=n;state.repaired=false;}
+  hideHint();settle=null;
+  if(!c)state.t=0;
+  halt();
+  const hit=c?model.caught:model.share;
+  model=solve(REFERENCE,state);
+  if(!hit&&(c?model.caught:model.share)){
+    ensureAudio();ping(587,.064,.42);ping(880,.06,.42,.065);
+  }
+  refreshControl();
+}
+function fix(){
+  hideHint();ensureAudio();halt();settle=null;
+  if(state.experiment){
+    if(model.caught){
+      state.snap=null;state.target=0;state.frameMode=true;
+      model=solve(REFERENCE,state);state.t=model.nearest/model.fps;
+    }else {
+      const j=chosenFrame(model,shownTime());
+      state.snap=[j,state.rate];state.frameMode=true;
+      model=solve(REFERENCE,state);state.t=model.time;ping(659,.08,.42);ping(988,.07,.48,.06);
+    }
+  }else{
+    const from=model.starts[0];state.t=0;
+    if(!state.repaired&&model.share)state.offset=-50;
+    else state.repaired=!state.repaired;
+    model=solve(REFERENCE,state);
+    if(!motionQuery.matches)settle={from,to:model.starts[0],start:performance.now()};
+    if(model.share){ping(587,.074);ping(880,.074,.68,.09);}
+  }
+  refreshControl();
+}
+function gravityOrRate(){
+  halt();settle=null;hideHint();
+  const next=Number($("choose").value);
+  if(state.experiment){
+    const t=shownTime();
+    state.rate=next;
+    state.t=reframe(model,solve(REFERENCE,state),t,state.frameMode);
+  }else{
+    // Changing planets restarts the release clock, preserving the initial geometry.
+    state.gravity=next;state.t=0;
+  }
+  model=solve(REFERENCE,state);refreshControl();
+}
+function revealStage() {
+  const scene=$("stage").getBoundingClientRect();
+  if(!inFull&&(scene.top<0||scene.bottom>innerHeight)) {
+    $("stage").scrollIntoView({block:"nearest",behavior:motionQuery.matches?"instant":"smooth"});
+  }
+}
+function jump(event) {
+  revealStage();
+  if(event==="silver"||event==="blue"){
+    goTo(model[event]);
+    if(!state.angled)switchView(1);
+  }else if(event==="touch"){
+    goTo(model.time,false);ensureAudio();ping(740,.056);
+  }else if(event==="frame"){
+    goTo(model.nearest/model.fps,true);
+  }
+}
+function init(which,updateHash=false){
+  halt();angleRun=null;settle=null;grab=null;
+  if(inFull)toggleZoom();
+  const oldSpeed=state.speed, muted=state.muted;
+  const restored=saved[which];
+  Object.assign(state,releaseDefault(),restored||{},{experiment:which,muted,speed:oldSpeed,freeze:0,playing:false});
+  Object.assign(fx,{angle:state.angled?1:0,active:false,hint:restored?0:1,originalMark:false,focused:false});
+  const c=state.experiment;
+  model=solve(REFERENCE,state);
+  $("app").dataset.lab=String(c);
+  $("number").textContent="Experiment 0"+(c+1);
+  $("title").textContent=titles[c];$("question").textContent=questions[c];
+  document.title=titles[c]+" · ProofMotion Playground";
+  $("beadDot").classList.toggle("gold",!!c);$("shiftLabel").textContent=c?"Gold ball":"Blue bead";
+  $("shift").setAttribute("aria-label",c?"Move the gold ball":"Move the blue bead");
+  $("grab").setAttribute("aria-label",c?"Gold ball position":"Blue bead starting position");
+  $("selectorLabel").textContent=c?"Frame rate":"Gravity";$("planet").hidden=!!c;
+  $("choose").innerHTML=c?REFERENCE.rates.map(n=>'<option value="'+n+'">'+n.toLocaleString("en-US")+' fps</option>').join(""):worlds.map((n,i)=>'<option value="'+i+'">'+n+" · "+ratio(REFERENCE.field[i]).toFixed(2)+' m/s²</option>').join("");
+  $("nextLabel").textContent=c?"Previous experiment":"Next experiment";
+  $("nextTitle").textContent=titles[1-c];setIcon("nextLab",c?"prev":"next");
+  $("previous").hidden=$("following").hidden=!c;
+  $("picture").setAttribute("aria-label",c?"A blue sphere moves to the right just above a stationary gold sphere. They touch only when their centers line up vertically.":"A blue bead and four silver beads slide on straight rails toward the bottom of a circle. They sit in separate lanes.");
+  $("zero").textContent=c?"Center":"On circle";
+  $("zero").title=c?"Center the gold ball":"Place the blue bead at its original spot on the gold circle";
+  document.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-current",String(Number(b.dataset.exp)===c)));
+  if(updateHash) {
+    const h=c?"#collision":"#circle";
+    if(location.hash!==h)location.hash=h;
+    window.scrollTo({top:0,behavior:"instant"});$("title").focus({preventScroll:true});
+  }
+  stage.fit();refreshControl();
+}
+function changeExperiment(i){
+  closePicker();
+  if(i!==state.experiment){
+    saved[state.experiment]={...state,t:shownTime(),playing:false,freeze:0};
+    if($("dialog").open){previousFocus=null;$("dialog").close();}
+    init(i,true);
+  }else $("experimentMenu").focus();
+}
+function toggleZoom(){
+  inFull=!inFull;
+  document.body.classList.toggle("zoom",inFull);
+  for(const x of document.querySelectorAll("header,.inspector,footer"))x.inert=inFull;
+  press("expand",inFull);setIcon("expand",inFull?"shrink":"open");
+  label("expand",inFull?"Exit expanded view (Esc)":"Expand view");
+  stage.fit();nowPlot();
+}
+function grabStart(e) {
+  if(e.button!==0||grab||!stage.view)return;
+  e.preventDefault();
+  $("grab").setPointerCapture(e.pointerId);
+  grab={id:e.pointerId,start:e.clientX,last:e.clientX,moved:false,amount:state.experiment?model.x*100:state.repaired?(model.solved[0]+.8)*1000:state.offset,
+        scale:stage.view.scale, wasFixed:!!state.repaired};
+  halt();angleRun=null;settle=null;fx.angle=state.angled?1:0;
+  fx.active=true;hideHint();$("grab").classList.add("dragging");nowPlot();
+}
+function grabMove(e) {
+  if(!grab||e.pointerId!==grab.id)return;
+  if(!grab.moved&&Math.abs(e.clientX-grab.start)<1.2)return;
+  grab.moved=true;
+  const c=state.experiment;
+  const px=e.clientX-grab.start;
+  let n=grab.amount+px*(c?100:1000)/(grab.scale||1);
+  if(!c&&Math.abs(n)<clamp(2400/grab.scale,5,21))n=0;
+  if(!c)fx.originalMark=true;
+  grab.last=e.clientX;adjust(n,c?captureNear(n,state.rate,grab.scale):null);
+}
+function grabEnd(e){
+  if(!grab||grab.id!==e.pointerId)return;
+  const wasClick=!grab.moved;
+  grab=null;fx.active=false;fx.originalMark=false;
+  $("grab").classList.remove("dragging");
+  if($("grab").hasPointerCapture(e.pointerId))$("grab").releasePointerCapture(e.pointerId);
+  if(!wasClick&&e.type==="pointerup"&&state.experiment&&model.caught)goTo(model.time,true);
+  else if(wasClick&&e.type==="pointerup"&&state.experiment)goTo(model.time,false);
+  else if(wasClick&&e.type==="pointerup"&&!state.experiment&&state.t>0)goTo(0);
+  else nowPlot();
+}
+function grabKey(e) {
+  const c=state.experiment,limit=c?50:100;
+  const position=c?model.x*100:state.repaired?(model.solved[0]+.8)*1000:state.offset;
+  const rise=["ArrowRight","ArrowUp","PageUp"].includes(e.key);
+  const n=rise?Math.floor(position+1e-9):Math.ceil(position-1e-9),k=e.shiftKey?10:1;
+  let v={Home:-limit,End:limit,ArrowLeft:n-k,ArrowUp:n+k,ArrowRight:n+k,ArrowDown:n-k,PageUp:n+10,PageDown:n-10}[e.key];
+  if(v===undefined)return;
+  e.preventDefault();e.stopPropagation();adjust(v);
+}
+function previewMenu(){
+  document.querySelectorAll(".pick canvas").forEach((c,i)=>{
+    const ctx=c.getContext("2d");
+    ctx.drawImage(studio(136,94,1,i),0,0);
+    if(i){
+      orb(ctx,48,27,20,"blue",.6);orb(ctx,74,66,20,"gold",.6);
+    }else{
+      const m=circleData(REFERENCE,-50);
+      for(const p of m.starts)segment(ctx,68+32*p[0],82-32*p[2],68,82,"#ddbb81",.95);
+      luminousRing(ctx,68,50,32,1,honey);
+      luminousRing(ctx,68,46.7,35.3,1,icy);
+      m.starts.forEach(([x,_,z],i)=>orb(ctx,68+32*x,82-32*z,4.3,i?"silver":"blue",.6));
+    }
+  });
+}
+function closePicker(focus=false){
+  $("picker").hidden=true;$("experimentMenu").setAttribute("aria-expanded","false");if(focus)$("experimentMenu").focus();
+}
+function openPicker(){
+  if(!$("picker").hidden)return closePicker(true);
+  halt();nowPlot();
+  if(!$("picker").dataset.drawn){previewMenu();$("picker").dataset.drawn="1";}
+  $("picker").hidden=false;$("experimentMenu").setAttribute("aria-expanded","true");
+}
+
+function download(){
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(exactRequest(REFERENCE,state),null,2)+"\n"],{type:"application/json"}));
+  a.href=url;a.download=(state.experiment?"collision":"circle")+".json";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+// Small, clickable explanatory diagrams use the exact same event times
+// as the playback controls. Keep the mathematical notation in the disclosure.
+function frameStrip(d) {
+  const left=d.before-(d.caught?1:0),right=d.after+(d.caught?1:0);
+  const point=100*(d.time*d.fps-left)/(right-left);
+  const stamp=msText(d.time,3);
+  function shot(j){
+    return '<button data-go="photo" data-j="'+j+'" title="Show frame '+j+'"><b>Frame '+j+'</b><span>'+msText(j/d.fps,3)+'</span></button>';
+  }
+  return '<div class="lesson exposure" style="--instant:'+point+'%" role="group" aria-label="Compare frames around the instant of contact">'+
+    '<button data-go="touch" class="instant">'+(d.caught?'Frame '+d.nearest:'Touch')+' · '+stamp+'</button>'+
+    '<div class="ruler"><i></i></div><div class="exposures">'+shot(left)+shot(right)+'</div></div>';
+}
+function progressStrip(d) {
+  const pct=t=>(100*clamp((d.first/t)**2));
+  const bar=(name,n,style)=>{
+    const label=n===100?"100%":Math.min(n,99.99).toFixed(2)+"%";
+    return '<div class="gauge '+style+'"><span>'+name+'</span><div><i style="width:'+n+'%"></i></div><strong>'+label+'</strong></div>';
+  };
+  return '<div class="lesson distance"><span>Distance along each rail at '+msText(d.first)+'</span>'+
+    bar("Silver",pct(d.silver),"silver")+bar("Blue",pct(d.blue),"blue")+'</div>';
+}
+function findArticle(kind){
+  const d=model;
+  if(kind==="proof")return ["Behind the motion","What’s been checked?",
+    '<p>ProofMotion uses Lean, a tool for checking mathematical proofs. The model gives precise rules for the motion. Those rules let us test things that happen even <strong>between two frames</strong>.</p>'+
+    (state.experiment?
+      '<p>The balls each have a radius of 50 cm. The upper ball accelerates horizontally along a straight path, while the lower one stays fixed. Their paths allow exactly one touch, with no overlap. An exact comparison tells us whether the camera sees it.</p><dl><div><dt>Time of touch, squared</dt><dd>'+d.exactS+' s²</dd></div><div><dt>Camera rate</dt><dd>'+d.fps+' fps</dd></div><div><dt>Captured</dt><dd>'+(d.caught?"Frame "+d.nearest:"No")+'</dd></div></dl>':
+      '<p>Each bead slides from rest on its own straight rail. Gravity is constant. The beads have no friction or air resistance and stay at the bottom after arrival.</p><dl><div><dt>Silver time, squared</dt><dd>'+d.silverS+' s²</dd></div><div><dt>Blue time, squared</dt><dd class="fine">'+d.blueS+' s²</dd></div><div><dt>Lane spacing</dt><dd>28 cm</dd></div></dl>')+
+    '<p class="subtle">This playground uses reference data generated with ProofMotion 0.1.0. Lean checks the mathematical results. The browser draws an approximation and rounds the readouts. The pixels and the playback clock are outside those proofs.</p>'+
+    '<details><summary>Check this setup yourself</summary><p>Download the exact starting conditions as a JSON file. With a local build of ProofMotion, use <code>pm.py run</code> on that file to repeat the calculation. The download contains the physical setup. Frame rate and playback speed stay in the playground.</p><button class="solve" id="download">'+icon("download")+'Download setup</button></details>'];
+  if(kind==="help")return ["Playground guide","How to play",
+    '<p>'+(state.experiment?'<strong>Drag the gold ball.</strong> Frame zero is the first photo. At lower frame rates the ball snaps into alignment as you drag. Tap it to see the touch. Switch to Frames to see the path a camera records.':'<strong>Drag the blue bead</strong> left or right, or use its slider. Press Play. Watch the two circles shrink as the beads fall. Switch to 3D to see the rails from the side.')+'</p>'+
+    '<p>'+(state.experiment?'Select <strong>Touch</strong> to see the exact instant. Select the frame time to see the nearest photo. You can also step to a frame in the second half of the motion and move the gold ball there with the catch button.':'Select either finish time to pause at that exact moment. <strong>Make it a tie</strong> finds a new starting point along the blue rail. Changing gravity restarts the experiment.')+'</p>'+
+    '<p>At 0.2× speed, one second of motion takes five seconds to watch.'+(state.experiment?' In slow motion the continuous view briefly freezes at the exact touch. Pause close to it to see the gap magnified.':'')+'</p>'+
+    '<details><summary>Keyboard shortcuts</summary><dl><div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div><div><dt>Reset time</dt><dd><kbd>R</kbd></dd></div><div><dt>Step through time</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div><div><dt>Move a focused ball</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div><div><dt>Switch view</dt><dd><kbd>V</kbd></dd></div><div><dt>Leave expanded view</dt><dd><kbd>Esc</kbd></dd></div></dl></details>'+
+    '<button class="solve" data-go="play">'+icon("play")+'Try it</button><button class="reset-lab" data-go="reset">Restore this experiment</button>'];
+  if(state.experiment) {
+    const isOriginal=d.x===0;
+    return ["Experiment 02",d.caught?"A perfect snapshot":"The instant in the gap",
+      '<p>The blue ball brushes the top of the gold ball at <strong>'+msText(d.time,5)+'</strong> and keeps going. At '+d.fps+' fps the camera takes a photo every '+fmt(1000/d.fps,5)+' ms.</p>'+
+      frameStrip(d)+
+      (d.caught?'<p>Frame '+d.nearest+' lands exactly on the touch. Change the frame rate and see whether it still catches it.</p>':
+        '<p>Frame '+d.before+' comes too early. Frame '+d.after+' comes too late. Even the closer one misses by <strong>'+durationDiff(d.delta)+'</strong>.</p>')+
+      (isOriginal?'<p>The original touch time, √(1/2) seconds, is irrational. A camera starting at zero with a whole number of frames per second always misses it. Here each photo is an instant. Real shutters gather light over time.</p>':
+      '<p>Moving the gold ball changes when the two centers line up. You can line the balls up exactly when the camera takes a photo.</p>')+
+      '<details><summary>See the math</summary><p>The blue ball starts 1 m left of center, at rest. It accelerates to the right at 4 m/s². Its horizontal position in metres after <i>t</i> seconds is</p><div class="formula">x = 2t² − 1</div><p>The vertical gap between centers equals the sum of the radii, so the balls touch exactly when their horizontal positions agree. At frame <i>j</i> and camera rate <i>f</i>, put the gold center at 2(<i>j</i>/<i>f</i>)² − 1 metres.</p></details>'+
+      '<button class="solve" data-go="touch">'+icon("aim")+'Show the touch</button>'];
+  }
+  return ["Experiment 01",d.share?"Why they tie":"Why the circle breaks",
+    '<p>On the gold circle, longer rails are steeper. The extra acceleration exactly compensates for the extra distance. Each silver bead covers <strong>the same fraction of its rail</strong> in the same time.</p>'+
+    (d.share?'<p>The blue bead starts on that circle too. Halfway through the race by time, every bead has traveled just a quarter of the way. They finish together at '+msText(d.silver)+'.</p>':
+      '<p>The blue bead starts '+(d.delta>0?"outside":"inside")+' the gold circle. Its own circle is '+(d.delta>0?"larger":"smaller")+', so it arrives <strong>'+durationDiff(d.delta)+(d.delta>0?" later":" earlier")+'</strong>. Moving it '+fmt(100*d.correction,2)+' cm along its rail puts it on the gold circle again.</p>')+
+    progressStrip(d)+
+    '<p>'+(d.share?'The ring shrinks as the beads slide.':'Both radii decrease by the same amount until the first finish.')+' The stops line up in front view. Switch to 3D to see the separate lanes.</p>'+
+    '<details><summary>See the math</summary><p>A bead starts at height <i>h</i> and horizontal distance <i>x</i> from its stop. The radius of the circle passing through both points with its center directly above the stop is</p><div class="formula">R = (x² + h²) / 2h</div><p>For constant gravity <i>g</i>, the time to the bottom is <i>2√(R/g)</i>. At time <i>t</i>, its shrinking circle has radius <i>R − gt²/4</i> until the bead stops.</p></details>'+
+    '<button class="solve" data-go="first">'+icon("clock")+'Show the first finish</button>'];
+}
+function info(kind) {
+  closePicker();previousFocus=document.activeElement;
+  halt();nowPlot();
+  const [tag,title,body]=findArticle(kind);
+  $("dialogTag").textContent=tag;
+  $("dialogTitle").textContent=title;
+  $("dialogBody").innerHTML=body;
+  $("dialog").showModal();$("dialog").scrollTop=0;
+  $("close").focus({preventScroll:true});
+  if($("download"))$("download").onclick=download;
+  for(const b of $("dialog").querySelectorAll("[data-go]"))b.onclick=()=>{
+    $("dialog").close();
+    const target=b.dataset.go;
+    if(target==="play"){goTo(0);play();}
+    if(target==="reset"){saved[state.experiment]=null;init(state.experiment);}
+    if(target==="photo")goTo(+b.dataset.j/model.fps,true);
+    if(target==="touch")jump("touch");
+    if(target==="first")jump(model.blue<model.silver?"blue":"silver");
+    revealStage();
+  };
+}
+function step(dir){
+  if(state.experiment)goTo(stepCamera(model,shownTime(),dir),true);
+  else goTo(state.t+dir*model.duration/100);
+}
+function key(e){
+  if(e.metaKey||e.ctrlKey||e.altKey||$("dialog").open)return;
+  if(e.key==="Escape"){
+    if(!$("picker").hidden){closePicker(true);return;}
+    if(inFull){toggleZoom();$("expand").focus();}
+    return;
+  }
+  if(!$("picker").hidden){
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();let picks=[...document.querySelectorAll(".pick")],k=picks.indexOf(e.target);
+      picks[k===0?1:0].focus();
+    }
+    return;
+  }
+  if(e.target.matches("select,textarea"))return;
+  if(e.key===" "&&!e.target.closest("button")){
+    if(!e.repeat)play();e.preventDefault();return;
+  }
+  if(e.code==="KeyR"){goTo(0);return;}
+  if(e.code==="KeyV")switchView(Number(!(state.experiment?state.frameMode:state.angled)));
+  if(e.target.matches("input"))return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();step(e.key==="ArrowLeft"?-1:1);
+  }
+}
+$("play").onclick=play;
+$("reset").onclick=()=>goTo(0);
+$("reveal").onclick=()=>{switchView(1);$("view1").focus({preventScroll:true});};
+$("view0").onclick=()=>switchView(0);$("view1").onclick=()=>switchView(1);
+$("speed").onchange=e=>{state.speed=Number(e.target.value);if(state.speed===1)state.freeze=0;$("speedText").textContent=state.speed+"×";};
+$("seek").oninput=e=>goTo(+e.target.value*model.duration/1000000);
+$("seek").onpointerdown=()=>halt();
+$("seek").onkeydown=e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","PageDown","PageUp"].includes(e.key)){
+    e.preventDefault();e.stopPropagation();
+    const delta=["ArrowRight","ArrowUp","PageUp"].includes(e.key)?1:-1;
+    const n=e.key.startsWith("Page")?10:1;
+    if(state.experiment&&state.frameMode)goTo(shownTime()+delta*n/model.fps);
+    else goTo(shownTime()+model.duration*delta*n/100);
+  }
+};
+$("shift").oninput=e=>adjust(+e.target.value);
+$("shift").onkeydown=grabKey;
+$("zero").onclick=()=>adjust(0);
+$("choose").onchange=gravityOrRate;
+$("solve").onclick=()=>{fix();revealStage();};
+$("times").onclick=e=>{let b=e.target.closest("button");if(b)jump(b.dataset.when);};
+$("expand").onclick=toggleZoom;
+$("sound").onclick=()=>{
+  state.muted=!state.muted;setIcon("sound",state.muted?"quiet":"sound");press("sound",!state.muted);
+  $("sound").title=state.muted?"Turn sound on":"Turn sound off";
+  if(!state.muted)primeTones();else if(audio){audio.close().catch(()=>{});audio=null;}
+};
+$("why").onclick=()=>info("why");
+$("proof").onclick=()=>info("proof");
+$("help").onclick=()=>info("help");
+$("close").onclick=()=>$("dialog").close();
+$("dialog").onclick=e=>{
+  if(e.target!==$("dialog"))return;
+  const b=e.target.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$("dialog").close();
+};
+$("dialog").onclose=()=>{if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});};
+$("experimentMenu").onclick=openPicker;
+$("experimentMenu").onkeydown=e=>{
+  if(e.key==="ArrowDown"&&$("picker").hidden){e.preventDefault();e.stopPropagation();openPicker();document.querySelector(".pick").focus();}
+};
+$("nextLab").onclick=()=>changeExperiment(1-state.experiment);
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>changeExperiment(+b.dataset.exp));
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".exp-select")&&!$("picker").hidden)closePicker();});
+document.addEventListener("focusin",e=>{if(!e.target.closest(".exp-select")&&!$("picker").hidden)closePicker();});
+$("previous").onclick=()=>step(-1);$("following").onclick=()=>step(1);
+$("grab").addEventListener("pointerdown",grabStart);
+$("grab").addEventListener("pointermove",grabMove);
+for(const ev of ["pointercancel","lostpointercapture","pointerup"])$("grab").addEventListener(ev,grabEnd);
+$("grab").addEventListener("keydown",grabKey);
+$("grab").addEventListener("focus",()=>{fx.focused=true;nowPlot();});
+$("grab").addEventListener("blur",()=>{fx.focused=false;nowPlot();});
+document.addEventListener("keydown",key);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){halt();cancelAnimationFrame(raf);raf=0;}
+  else nowPlot();
+});
+window.addEventListener("hashchange",()=>{
+  const lab=location.hash==="#collision"?1:0;if(lab!==state.experiment)changeExperiment(lab);
+});
+const observer=new ResizeObserver(()=>{stage.fit();nowPlot();});
+observer.observe($("stage"));
+addEventListener("resize",()=>{stage.fit();nowPlot();});
+motionQuery.addEventListener("change",()=>{
+  if(motionQuery.matches){angleRun=null;settle=null;fx.angle=state.angled?1:0;nowPlot();}
+});
+$("speed").value=String(state.speed);
+init(location.hash==="#collision"?1:0);
+
+
+})();</script>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "coordinateSystem": "Z",
+  "field": [
+    0,
+    0,
+    "-9.81"
+  ],
+  "floor": 0,
+  "rail": "0.75",
+  "duration": "2.59",
+  "bodies": [
+    {
+      "name": "ball",
+      "mass": "0.50",
+      "radius": "0.16",
+      "position": [
+        0,
+        0,
+        "2.169088"
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

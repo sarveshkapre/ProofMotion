@@ -1,0 +1,222 @@
+{
+  "format": "proofmotion/guides/1",
+  "request": {
+    "op": "guides",
+    "scene": {
+      "field": [
+        "0",
+        "0",
+        "-981/100"
+      ],
+      "guides": [
+        {
+          "start": [
+            "-4/5",
+            "-14/25",
+            "2/5"
+          ],
+          "stop": [
+            "0",
+            "-14/25",
+            "0"
+          ],
+          "radius": "61/1000"
+        },
+        {
+          "start": [
+            "-24/25",
+            "-7/25",
+            "32/25"
+          ],
+          "stop": [
+            "0",
+            "-7/25",
+            "0"
+          ],
+          "radius": "61/1000"
+        },
+        {
+          "start": [
+            "0",
+            "0",
+            "2"
+          ],
+          "stop": [
+            "0",
+            "0",
+            "0"
+          ],
+          "radius": "61/1000"
+        },
+        {
+          "start": [
+            "4/5",
+            "7/25",
+            "8/5"
+          ],
+          "stop": [
+            "0",
+            "7/25",
+            "0"
+          ],
+          "radius": "61/1000"
+        },
+        {
+          "start": [
+            "24/25",
+            "14/25",
+            "18/25"
+          ],
+          "stop": [
+            "0",
+            "14/25",
+            "0"
+          ],
+          "radius": "61/1000"
+        }
+      ]
+    }
+  },
+  "answer": {
+    "tied": true,
+    "safe": true,
+    "pairs": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "minimum2": "49/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "minimum2": "196/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          0,
+          3
+        ],
+        "minimum2": "441/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          0,
+          4
+        ],
+        "minimum2": "784/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "minimum2": "49/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          1,
+          3
+        ],
+        "minimum2": "196/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          1,
+          4
+        ],
+        "minimum2": "441/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          2,
+          3
+        ],
+        "minimum2": "49/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          2,
+          4
+        ],
+        "minimum2": "196/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      },
+      {
+        "pair": [
+          3,
+          4
+        ],
+        "minimum2": "49/625",
+        "first_s": null,
+        "closest_s": "400/981",
+        "clear": true
+      }
+    ],
+    "finish_s": "400/981",
+    "events_s": [
+      "400/981",
+      "400/981",
+      "400/981",
+      "400/981",
+      "400/981"
+    ],
+    "accelerations": [
+      [
+        "981/250",
+        "0",
+        "-981/500"
+      ],
+      [
+        "2943/625",
+        "0",
+        "-3924/625"
+      ],
+      [
+        "0",
+        "0",
+        "-981/100"
+      ],
+      [
+        "-981/250",
+        "0",
+        "-981/125"
+      ],
+      [
+        "-2943/625",
+        "0",
+        "-8829/2500"
+      ]
+    ]
+  },
+  "sha256": "a5fba2c1e76bd45ee0dae8cb6b6c568f5a2f9384de2344de0a6a21ee7ecb3367"
+}

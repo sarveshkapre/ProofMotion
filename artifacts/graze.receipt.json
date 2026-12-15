@@ -1,0 +1,50 @@
+{
+  "answer": {
+    "lower": "777472127993/1099511627776",
+    "status": "bracket",
+    "upper": "388736063997/549755813888"
+  },
+  "format": "proofmotion/answer/1",
+  "request": {
+    "a": {
+      "position": [
+        -1,
+        1,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "b": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bits": 40,
+    "duration": 1,
+    "field_a": [
+      4,
+      0,
+      0
+    ],
+    "field_b": [
+      0,
+      0,
+      0
+    ],
+    "op": "isolate",
+    "radius_a": "1/2",
+    "radius_b": "1/2"
+  },
+  "sha256": "e11c44f274fe9433b9f66170aabe4a3661a7838958771a5088c5c658ad7f161c"
+}

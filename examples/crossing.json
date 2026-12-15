@@ -1,0 +1,10 @@
+{
+  "op": "guides",
+  "scene": {
+    "field": [0,0,-8],
+    "guides": [
+      {"start": [-1,0,1], "stop": [1,0,0], "radius": "1/10"},
+      {"start": [1,0,1], "stop": [-1,0,0], "radius": "1/10"}
+    ]
+  }
+}

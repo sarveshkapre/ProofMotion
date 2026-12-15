@@ -1,0 +1,9 @@
+{
+  "op": "curve",
+  "position": "4/5",
+  "velocity": 0,
+  "acceleration": "-981/100",
+  "duration": "1/30",
+  "tolerance": "1/10000000",
+  "controls": null
+}

@@ -1,0 +1,7 @@
+{
+  "op":"balls",
+  "a":{"position":[-3,0,1],"velocity":[4,0,7]},
+  "b":{"position":[3,"0.31",1],"velocity":[-4,0,6]},
+  "field_a":[0,0,-10],"field_b":[0,0,-8],
+  "radius_a":"3/20", "radius_b":"3/20","duration":2,"depth":8
+}

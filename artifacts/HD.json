@@ -1,0 +1,138 @@
+{
+  "file": "The-Broken-Circle.mp4",
+  "sha256": "9c647a1f2ede0bcbbae2a0bf6ee64b842c82de25423edbd05ab53832ac94b403",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "fps": 30,
+    "duration_s": 96,
+    "verified_video_timestamps": 2880,
+    "audio": "AAC 48 kHz stereo"
+  },
+  "camera": {
+    "sha256": "e29451096ba771d2787a1b2e67c090d4a9dd5f3199378c91e64e63afe619949f",
+    "center_samples": 14400,
+    "marker_samples": 14400,
+    "radius_samples": 5760,
+    "max_center_component_m": 5.95818037130158e-08,
+    "max_center_norm_m": 6.662514729836192e-08,
+    "max_marker_component_m": 2.8610229518832853e-08,
+    "max_radius_m": 5.959169357971916e-08,
+    "stopped_beads_at_index": {
+      "389": 0,
+      "390": 5,
+      "1739": 0,
+      "1740": 4,
+      "1860": 4,
+      "1905": 4,
+      "1906": 5,
+      "2119": 0,
+      "2120": 4,
+      "2121": 5,
+      "2699": 0,
+      "2700": 5
+    }
+  },
+  "pixels": {
+    "decoded_frames": 2880,
+    "title_cards": 22,
+    "isolated_disks": 7752,
+    "max_median_rim_error_hd_px": 0.5,
+    "min_median_rim_contrast": 71.27,
+    "rings": {
+      "gold": {
+        "frames": 793,
+        "min_luma": 217.86,
+        "min_contrast": 112.96,
+        "min_chroma_difference": 39.66,
+        "max_median_offset_hd_px": 0.0
+      },
+      "cyan": {
+        "frames": 472,
+        "min_luma": 207.11,
+        "min_contrast": 111.28,
+        "min_chroma_difference": 77.02,
+        "max_median_offset_hd_px": 0.0
+      }
+    },
+    "dimension_marks": {
+      "horizontal": {
+        "frames": 131,
+        "min_contrast": 144.5
+      },
+      "radii": {
+        "frames": 80,
+        "min_contrast": 162.91
+      },
+      "residual": {
+        "frames": 71,
+        "min_contrast": 137.85
+      },
+      "repair": {
+        "frames": 125,
+        "min_contrast": 145.97
+      }
+    },
+    "largest_visual_changes_at_frames": [
+      1851,
+      128,
+      2760,
+      1930,
+      480,
+      390,
+      2700,
+      324,
+      705,
+      2220,
+      2520,
+      2040,
+      1095,
+      972,
+      2652,
+      570
+    ]
+  },
+  "sound": {
+    "samples_per_channel": 4608000,
+    "cue_matches": {
+      "control_A": {
+        "sample": 624000,
+        "correlation": 0.893879
+      },
+      "control_B": {
+        "sample": 624000,
+        "correlation": 0.843642
+      },
+      "interrupted_A": {
+        "sample": 2784000,
+        "correlation": 0.991243
+      },
+      "interrupted_B": {
+        "sample": 3048429,
+        "correlation": 0.962316
+      },
+      "real_A": {
+        "sample": 3390650,
+        "correlation": 0.990899
+      },
+      "real_B": {
+        "sample": 3392192,
+        "correlation": 0.951212
+      },
+      "restored_A": {
+        "sample": 4320000,
+        "correlation": 0.896909
+      },
+      "restored_B": {
+        "sample": 4320000,
+        "correlation": 0.840678
+      }
+    },
+    "separation_samples": 1542,
+    "separation_ms": 32.125,
+    "model_ms": 32.11756081239725,
+    "pcm_sha256": "45eeb56f9cdd2f1fa648f805844281d43810133462219f859d10fe41554903bf"
+  }
+}

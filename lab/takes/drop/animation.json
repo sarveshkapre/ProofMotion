@@ -1,0 +1,35 @@
+{
+  "title": "Hang Time",
+  "lighting": "A polished red-orange ball over a concentric brass sound plate. An amber strip of light falls down the back wall of dark petrol-blue fluted glass. A single ivory reflection follows the ball.",
+  "fps": 50,
+  "keys_frame_height": [
+    [
+      1,
+      "2.169088"
+    ],
+    [
+      33,
+      "0.16"
+    ],
+    [
+      57,
+      "1.290112"
+    ],
+    [
+      81,
+      "0.16"
+    ],
+    [
+      99,
+      "0.795688"
+    ],
+    [
+      117,
+      "0.16"
+    ],
+    [
+      130.5,
+      "0.5175745"
+    ]
+  ]
+}

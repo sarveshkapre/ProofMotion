@@ -1,0 +1,15 @@
+{
+  "continuous_clear": true,
+  "evidence": "'ProofMotion.Track.observedVerified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "frames": 61,
+  "guides": 3,
+  "kernel": true,
+  "max_component_error": 5.891742750280734e-08,
+  "mode": "blend",
+  "presentation_fps": 60,
+  "request_sha256": "a154a55e9259fb200629abfb238baf69aa87110ad00b5d0478582eea25b1720b",
+  "scene_sha256": "73e6a041663f2b20de2c5fab53cd8e0f936af057c8ebe28a47014f917f1353aa",
+  "theorem_sha256": "6a8f8b70fcc87ba0ffaf9e2287dedcb1f4ac2e8bfab592d381e02a40d9aeea75",
+  "tolerance": "1/10000000",
+  "track_sha256": "750f00fb508c348ade612a0ccaae977a59c81ff485cbf9d106af2b21e602c282"
+}

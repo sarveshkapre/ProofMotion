@@ -1,0 +1,53 @@
+{
+  "coordinateSystem": "XY",
+  "field": [
+    0,
+    0,
+    0
+  ],
+  "walls": [
+    [
+      -2,
+      2
+    ],
+    [
+      "-1.5",
+      "1.5"
+    ]
+  ],
+  "coefficient": "0.9",
+  "rail": "0.92",
+  "duration": 2,
+  "bodies": [
+    {
+      "name": "red",
+      "mass": "0.20",
+      "radius": "0.2",
+      "position": [
+        "-1.52",
+        "0.12",
+        0
+      ],
+      "velocity": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "ivory",
+      "mass": "0.30",
+      "radius": "0.2",
+      "position": [
+        0,
+        "-0.12",
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
